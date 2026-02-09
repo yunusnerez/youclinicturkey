@@ -168,9 +168,64 @@
             }
         },
         {
+            "id": "section_6989ce59de6dd",
+            "type": "specialists",
+            "order": 8,
+            "data": {
+                "title": "Our Medical Team",
+                "content": "",
+                "items": {
+                    "203": {
+                        "image": "uploads\/images\/img_6989cea335f09.jpg",
+                        "name": "",
+                        "role": "Specialist Neurologist"
+                    },
+                    "356": {
+                        "image": "uploads\/images\/img_6989ceb5e07ed.jpg",
+                        "name": "",
+                        "role": "Anesthesiologist"
+                    }
+                }
+            }
+        },
+        {
+            "id": "section_6989cc6ab7125",
+            "type": "video",
+            "order": 9,
+            "data": {
+                "title": "Video Gallery",
+                "content": "",
+                "align": "center",
+                "video_align": "center",
+                "layout": "slider",
+                "items": {
+                    "261": {
+                        "thumbnail": "https:\/\/www.instagram.com\/p\/DUc033PCKrv\/",
+                        "caption": ""
+                    },
+                    "978": {
+                        "thumbnail": "https:\/\/www.instagram.com\/p\/DUU-2xLiKI8\/",
+                        "caption": ""
+                    },
+                    "347": {
+                        "thumbnail": "https:\/\/www.instagram.com\/p\/DUKuex9iCwW\/",
+                        "caption": ""
+                    },
+                    "94": {
+                        "thumbnail": "https:\/\/www.instagram.com\/p\/DTrv27fCC-T\/",
+                        "caption": ""
+                    },
+                    "319": {
+                        "thumbnail": "https:\/\/www.instagram.com\/p\/DTZ7NXwiJy9\/",
+                        "caption": ""
+                    }
+                }
+            }
+        },
+        {
             "id": "section_6985aeccb74a0",
             "type": "testimonials",
-            "order": 8,
+            "order": 10,
             "data": {
                 "title": "Real Families. Real Experiences.",
                 "items": {
@@ -210,7 +265,7 @@
         {
             "id": "section_6985af2bae6fb",
             "type": "vip_checklist",
-            "order": 9,
+            "order": 11,
             "data": {
                 "title": "VIP Medical Travel Support",
                 "content": "VIP Medical Travel Support",
@@ -238,7 +293,7 @@
         {
             "id": "section_6984f2e86bbdb",
             "type": "faq",
-            "order": 10,
+            "order": 12,
             "data": {
                 "title": "FAQ",
                 "items": {
@@ -272,7 +327,7 @@
         {
             "id": "section_6984f8ae80737",
             "type": "founder",
-            "order": 11,
+            "order": 13,
             "data": {
                 "title": "Founder",
                 "quote": "Every child’s journey is unique. Our mission is to provide medically supervised,\r\npersonalized support in a safe and compassionate environment.",
@@ -284,7 +339,7 @@
         {
             "id": "contact_1",
             "type": "contact",
-            "order": 12,
+            "order": 14,
             "data": {
                 "title": "Contact Us",
                 "form_email": "info@youstemcell.com",

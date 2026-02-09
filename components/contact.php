@@ -42,68 +42,78 @@ $data = $section['data'];
     <script src="https://cdn.jsdelivr.net/npm/intl-tel-input@18.2.1/build/js/intlTelInput.min.js"></script>
     <script>
     // Initialize intl-tel-input
-    const phoneInput<?php echo $section['id']; ?> = document.querySelector("#phone-<?php echo $section['id']; ?>");
-    const iti<?php echo $section['id']; ?> = window.intlTelInput(phoneInput<?php echo $section['id']; ?>, {
-        utilsScript: "https://cdn.jsdelivr.net/npm/intl-tel-input@18.2.1/build/js/utils.js",
-        preferredCountries: ['tr', 'us', 'gb', 'de'],
-        initialCountry: "gb",
-        separateDialCode: true,
-        autoPlaceholder: "off",
-    });
-
-    function submitContactForm(e, sectionId) {
-        e.preventDefault();
-        const form = document.getElementById('contact-form-' + sectionId);
-        const btn = form.querySelector('button[type="submit"]');
-        const msgDiv = document.getElementById('form-message-' + sectionId);
-        const originalBtnText = btn.innerHTML;
-        
-        btn.disabled = true;
-        btn.innerHTML = 'Sending...';
-        msgDiv.classList.add('hidden');
-        msgDiv.className = 'hidden p-4 rounded-lg text-center font-bold'; // reset classes
-
-        const formData = new FormData(form);
-        
-        // Get full number from intl-tel-input
-        // Note: we're using the global instance created above. 
-        // Ideally we should map instance to ID, but this works for current scope.
-        // To be safe, let's re-select or use the variable if unique enough.
-        // Since we are in a PHP loop context potentially, variables might conflict if multiple contact forms.
-        // But let's assume one for now or reliance on the specific instance variable if inline.
-        // Actually, better to access the instance attached to the DOM element if possible, 
-        // or just use the one we created.
-        
-        if (typeof iti<?php echo $section['id']; ?> !== 'undefined') {
-            formData.set('phone', iti<?php echo $section['id']; ?>.getNumber());
+    window.iti_instances = window.iti_instances || {};
+    
+    (function() {
+        const phoneInput = document.querySelector("#phone-<?php echo $section['id']; ?>");
+        if (phoneInput) {
+            window.iti_instances['<?php echo $section['id']; ?>'] = window.intlTelInput(phoneInput, {
+                utilsScript: "https://cdn.jsdelivr.net/npm/intl-tel-input@18.2.1/build/js/utils.js",
+                preferredCountries: ['tr', 'us', 'gb', 'de'],
+                initialCountry: "gb",
+                separateDialCode: true,
+                autoPlaceholder: "off",
+            });
         }
+    })();
 
-        fetch('api/send_mail.php', {
-            method: 'POST',
-            body: formData
-        })
-        .then(response => response.json())
-        .then(data => {
-            msgDiv.classList.remove('hidden');
-            if(data.success) {
-                msgDiv.classList.add('bg-green-100', 'text-green-700');
-                msgDiv.innerHTML = data.message;
-                form.reset();
-            } else {
-                msgDiv.classList.add('bg-red-100', 'text-red-700');
-                msgDiv.innerHTML = data.message;
+    if (typeof submitContactForm === 'undefined') {
+        window.submitContactForm = function(e, sectionId) {
+            e.preventDefault();
+            const form = document.getElementById('contact-form-' + sectionId);
+            const btn = form.querySelector('button[type="submit"]');
+            const msgDiv = document.getElementById('form-message-' + sectionId);
+            const originalBtnText = btn.innerHTML;
+            
+            // Validation
+            const iti = window.iti_instances[sectionId];
+            if (iti) {
+                if (!iti.isValidNumber()) {
+                    msgDiv.classList.remove('hidden');
+                    msgDiv.className = 'p-4 rounded-lg text-center font-bold bg-red-100 text-red-700';
+                    msgDiv.innerHTML = 'Please enter a valid phone number.';
+                    return;
+                }
             }
-        })
-        .catch(error => {
-            console.error('Error:', error);
-            msgDiv.classList.remove('hidden');
-            msgDiv.classList.add('bg-red-100', 'text-red-700');
-            msgDiv.innerHTML = 'An error occurred. Please try again later.';
-        })
-        .finally(() => {
-            btn.disabled = false;
-            btn.innerHTML = originalBtnText;
-        });
+
+            btn.disabled = true;
+            btn.innerHTML = 'Sending...';
+            msgDiv.classList.add('hidden');
+            msgDiv.className = 'hidden p-4 rounded-lg text-center font-bold'; // reset classes
+
+            const formData = new FormData(form);
+            
+            if (iti) {
+                formData.set('phone', iti.getNumber());
+            }
+
+            fetch('api/send_mail.php', {
+                method: 'POST',
+                body: formData
+            })
+            .then(response => response.json())
+            .then(data => {
+                msgDiv.classList.remove('hidden');
+                if(data.success) {
+                    msgDiv.classList.add('bg-green-100', 'text-green-700');
+                    msgDiv.innerHTML = data.message;
+                    form.reset();
+                } else {
+                    msgDiv.classList.add('bg-red-100', 'text-red-700');
+                    msgDiv.innerHTML = data.message;
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                msgDiv.classList.remove('hidden');
+                msgDiv.classList.add('bg-red-100', 'text-red-700');
+                msgDiv.innerHTML = 'An error occurred. Please try again later.';
+            })
+            .finally(() => {
+                btn.disabled = false;
+                btn.innerHTML = originalBtnText;
+            });
+        }
     }
     </script>
 </section>

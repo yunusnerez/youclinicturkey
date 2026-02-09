@@ -254,6 +254,7 @@ $form_data = $section['data'];
                     <option value="gallery" <?php echo ($type == 'gallery') ? 'selected' : ''; ?>>Image Gallery</option>
                     <option value="process" <?php echo ($type == 'process') ? 'selected' : ''; ?>>Process Steps</option>
                     <option value="video" <?php echo ($type == 'video') ? 'selected' : ''; ?>>Video/Patient Stories</option>
+                    <option value="specialists" <?php echo ($type == 'specialists') ? 'selected' : ''; ?>>Specialists (Doctors)</option>
                     <option value="founder" <?php echo ($type == 'founder') ? 'selected' : ''; ?>>Founder/Quote</option>
                     <option value="vip_checklist" <?php echo ($type == 'vip_checklist') ? 'selected' : ''; ?>>VIP Checklist</option>
                     <option value="testimonials" <?php echo ($type == 'testimonials') ? 'selected' : ''; ?>>Testimonials</option>
@@ -441,6 +442,13 @@ $form_data = $section['data'];
                                  <option value="end" <?php echo ($form_data['video_align'] ?? '') == 'end' ? 'selected' : ''; ?>>Right</option>
                              </select>
                         </div>
+                        <div>
+                             <label class="block text-sm font-bold text-gray-700 mt-2">Layout</label>
+                             <select name="data[layout]" class="w-full border p-2 rounded">
+                                 <option value="grid" <?php echo ($form_data['layout'] ?? '') == 'grid' ? 'selected' : ''; ?>>Grid (Default)</option>
+                                 <option value="slider" <?php echo ($form_data['layout'] ?? '') == 'slider' ? 'selected' : ''; ?>>Horizontal Slider</option>
+                             </select>
+                        </div>
                     </div>
                     
                     <label class="block text-sm font-bold text-gray-700 mt-4">Videos</label>
@@ -448,7 +456,7 @@ $form_data = $section['data'];
                         <?php foreach(($form_data['items'] ?? []) as $i => $item): ?>
                            <div class="border p-4 rounded bg-gray-50 relative flex flex-col gap-2">
                                <div class="flex gap-2">
-                                   <input type="text" id="video_input_<?php echo $i; ?>" name="data[items][<?php echo $i; ?>][thumbnail]" value="<?php echo htmlspecialchars($item['thumbnail'] ?? ''); ?>" class="flex-1 border p-1 rounded" placeholder="Video URL (YouTube) or Upload File">
+                                   <input type="text" id="video_input_<?php echo $i; ?>" name="data[items][<?php echo $i; ?>][thumbnail]" value="<?php echo htmlspecialchars($item['thumbnail'] ?? ''); ?>" class="flex-1 border p-1 rounded" placeholder="Video URL (YouTube/Instagram) or Upload File">
                                    <label class="cursor-pointer bg-blue-600 text-white px-3 py-1 rounded font-bold hover:bg-blue-700 text-sm flex items-center">
                                         <i class="fas fa-upload mr-1"></i> Upload
                                         <input type="file" class="hidden" accept="image/*,video/*" onchange="uploadImage(this, 'video_input_<?php echo $i; ?>')">
@@ -466,7 +474,7 @@ $form_data = $section['data'];
                              addItem('video-container', `
                                <div class="border p-4 rounded bg-gray-50 relative flex flex-col gap-2">
                                    <div class="flex gap-2">
-                                       <input type="text" id="${uniqueId}" name="data[items][{{INDEX}}][thumbnail]" value="" class="flex-1 border p-1 rounded" placeholder="Video URL (YouTube) or Upload File">
+                                       <input type="text" id="${uniqueId}" name="data[items][{{INDEX}}][thumbnail]" value="" class="flex-1 border p-1 rounded" placeholder="Video URL (YouTube/Instagram) or Upload File">
                                        <label class="cursor-pointer bg-blue-600 text-white px-3 py-1 rounded font-bold hover:bg-blue-700 text-sm flex items-center">
                                             <i class="fas fa-upload mr-1"></i> Upload
                                             <input type="file" class="hidden" accept="image/*,video/*" onchange="uploadImage(this, '${uniqueId}')">
@@ -474,6 +482,69 @@ $form_data = $section['data'];
                                    </div>
                                    <input type="text" name="data[items][{{INDEX}}][caption]" value="" class="w-full border p-1 rounded" placeholder="Caption/Title">
                                    <button type="button" onclick="this.parentElement.remove()" class="text-red-500 font-bold self-end text-sm">Remove Video</button>
+                               </div>`);
+                        }
+                    </script>
+
+                <?php elseif($type === 'specialists'): ?>
+                    <!-- Specialists -->
+                    <div>
+                        <label class="block text-sm font-bold text-gray-700">Description</label>
+                        <textarea name="data[content]" class="w-full border p-2 rounded" rows="2" placeholder="Optional text below title..."><?php echo htmlspecialchars($form_data['content'] ?? ''); ?></textarea>
+                    </div>
+                    
+                    <label class="block text-sm font-bold text-gray-700 mt-4">Team Members</label>
+                    <div id="specialists-container" class="space-y-4">
+                        <?php foreach(($form_data['items'] ?? []) as $i => $item): ?>
+                           <div class="border p-4 rounded bg-gray-50 relative flex flex-col gap-2">
+                               <div class="flex gap-2">
+                                   <!-- Image Upload -->
+                                   <div class="w-24 h-24 bg-gray-200 rounded flex-shrink-0 relative overflow-hidden">
+                                       <?php if(!empty($item['image'])): ?>
+                                           <img src="../<?php echo htmlspecialchars($item['image']); ?>" id="spec_img_preview_<?php echo $i; ?>" class="absolute inset-0 w-full h-full object-cover">
+                                       <?php else: ?>
+                                           <div id="spec_img_preview_<?php echo $i; ?>" class="absolute inset-0 flex items-center justify-center text-gray-400"><i class="fas fa-user text-2xl"></i></div>
+                                       <?php endif; ?>
+                                   </div>
+                                   <div class="flex-1 space-y-2">
+                                        <div class="flex gap-2">
+                                           <input type="text" id="spec_img_input_<?php echo $i; ?>" name="data[items][<?php echo $i; ?>][image]" value="<?php echo htmlspecialchars($item['image'] ?? ''); ?>" class="flex-1 border p-1 rounded text-sm" placeholder="Image URL">
+                                           <label class="cursor-pointer bg-blue-600 text-white px-3 py-1 rounded font-bold hover:bg-blue-700 text-sm flex items-center">
+                                                <i class="fas fa-upload mr-1"></i>
+                                                <input type="file" class="hidden" accept="image/*" onchange="uploadImage(this, 'spec_img_input_<?php echo $i; ?>')">
+                                           </label>
+                                        </div>
+                                       <input type="text" name="data[items][<?php echo $i; ?>][name]" value="<?php echo htmlspecialchars($item['name'] ?? ''); ?>" class="w-full border p-1 rounded font-bold" placeholder="Name (e.g. Dr. John Doe)">
+                                       <input type="text" name="data[items][<?php echo $i; ?>][role]" value="<?php echo htmlspecialchars($item['role'] ?? ''); ?>" class="w-full border p-1 rounded text-sm" placeholder="Role/Specialty (e.g. Cardiologist)">
+                                   </div>
+                               </div>
+                               <button type="button" onclick="this.parentElement.remove()" class="text-red-500 font-bold self-end text-sm">Remove</button>
+                           </div>
+                        <?php endforeach; ?>
+                    </div>
+                    <button type="button" onclick="addSpecialist()" class="text-sm text-blue-600 font-bold mt-1">+ Add Member</button>
+                    <script>
+                        function addSpecialist() {
+                             const uniqueId = 'spec_' + Date.now();
+                             addItem('specialists-container', `
+                               <div class="border p-4 rounded bg-gray-50 relative flex flex-col gap-2">
+                                   <div class="flex gap-2">
+                                       <div class="w-24 h-24 bg-gray-200 rounded flex-shrink-0 relative overflow-hidden">
+                                            <div id="${uniqueId}_preview" class="absolute inset-0 flex items-center justify-center text-gray-400"><i class="fas fa-user text-2xl"></i></div>
+                                       </div>
+                                       <div class="flex-1 space-y-2">
+                                            <div class="flex gap-2">
+                                               <input type="text" id="${uniqueId}" name="data[items][{{INDEX}}][image]" value="" class="flex-1 border p-1 rounded text-sm" placeholder="Image URL">
+                                               <label class="cursor-pointer bg-blue-600 text-white px-3 py-1 rounded font-bold hover:bg-blue-700 text-sm flex items-center">
+                                                    <i class="fas fa-upload mr-1"></i>
+                                                    <input type="file" class="hidden" accept="image/*" onchange="uploadImage(this, '${uniqueId}')">
+                                               </label>
+                                            </div>
+                                           <input type="text" name="data[items][{{INDEX}}][name]" value="" class="w-full border p-1 rounded font-bold" placeholder="Name (e.g. Dr. John Doe)">
+                                           <input type="text" name="data[items][{{INDEX}}][role]" value="" class="w-full border p-1 rounded text-sm" placeholder="Role/Specialty (e.g. Cardiologist)">
+                                       </div>
+                                   </div>
+                                   <button type="button" onclick="this.parentElement.remove()" class="text-red-500 font-bold self-end text-sm">Remove</button>
                                </div>`);
                         }
                     </script>
