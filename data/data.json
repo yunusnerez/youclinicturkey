@@ -1,0 +1,414 @@
+{
+    "site_settings": {
+        "title": "YouClinic",
+        "description": "Health Tourism & Medical Excellence",
+        "logo_text": "YouClinic",
+        "primary_color": "#3b82f6",
+        "contact_email": "info@youclinic.org",
+        "contact_phone": "+90 555 123 45 67"
+    },
+    "sections": [
+        {
+            "id": "section_6984f6d2a1ba2",
+            "type": "hero_split",
+            "order": 0,
+            "data": {
+                "title": "Personalized Neurological Support for Children with Autism",
+                "subtitle_highlight": "",
+                "description": "A multidisciplinary Neurological Support for Children with Autism",
+                "image": "uploads\/images\/img_6986ff2f99ddd.jpg",
+                "bullets": {
+                    "384": {
+                        "text": "Personalized neurological evaluation"
+                    },
+                    "965": {
+                        "text": "Multidisciplinary medical approach"
+                    },
+                    "778": {
+                        "text": "Supportive, non-one-size-fits-all programs"
+                    }
+                },
+                "primary_btn_text": "Request a Free Initial Consultation",
+                "primary_btn_link": "http:\/\/localhost:8000\/#contact_1",
+                "secondary_btn_text": "WhatsApp - Talk to our Medical Team",
+                "secondary_btn_link": "https:\/\/wa.link\/t172uh"
+            }
+        },
+        {
+            "id": "section_6984f7482f09f",
+            "type": "trust_strip",
+            "order": 1,
+            "data": {
+                "title": "TRUST",
+                "items": {
+                    "484": {
+                        "icon": "fas fa-user-doctor",
+                        "text": "Doctor-Led Evaluation"
+                    },
+                    "315": {
+                        "icon": "fas fa-house-medical",
+                        "text": "Certified Health Tourism Facilities"
+                    },
+                    "96": {
+                        "icon": "fas fa-user-group",
+                        "text": "Multidisciplinary Medical Team"
+                    },
+                    "626": {
+                        "icon": "fas fa-location-arrow",
+                        "text": "Based in Izmir, Turkey"
+                    }
+                }
+            }
+        },
+        {
+            "id": "section_6985ac9774fcd",
+            "type": "content",
+            "order": 2,
+            "data": {
+                "title": "WHO THIS IS FOR",
+                "content": "<p>Who Can Benefit from Our Supportive Programs?<\/p><p><br><\/p><p>- Children with autism spectrum conditions<\/p><p>- Children experiencing attention &amp; communication challenges<\/p><p>- Families seeking a personalized, medically supervised approach<\/p>",
+                "image": "uploads\/images\/img_6985afc90889f.webp",
+                "align": "left"
+            }
+        },
+        {
+            "id": "section_6985acfb67a8d",
+            "type": "cta",
+            "order": 3,
+            "data": {
+                "title": "",
+                "text": "Request a Free Initial Consultation",
+                "link": "http:\/\/localhost:8000\/#contact_1",
+                "style": "primary",
+                "align": "center",
+                "bg_color": "bg-gray-50"
+            }
+        },
+        {
+            "id": "section_6988f295b29f2",
+            "type": "content",
+            "order": 4,
+            "data": {
+                "title": "WHAT MAKES YOU CLINIC DIFFERENT",
+                "content": "<p>Why Families Choose You Clinic&nbsp;<\/p><p><br><\/p><p>- Personalized Treatment Plans<\/p><p>- Neurologis<\/p><p>- Led Evaluation<\/p><p>- Multidisciplinary Approach<\/p><p>- Ongoing Medical Supervision<\/p>",
+                "image": "uploads\/images\/img_6988f44b78487.jpg",
+                "align": "right"
+            }
+        },
+        {
+            "id": "section_6988fb37c3ddc",
+            "type": "certificates",
+            "order": 5,
+            "data": {
+                "title": "CERTIFICATIONS",
+                "items": {
+                    "552": {
+                        "image": "uploads\/images\/img_6988fc86b8911.png"
+                    },
+                    "99": {
+                        "image": "uploads\/images\/img_6988fc86dc3b9.png"
+                    },
+                    "74": {
+                        "image": "uploads\/images\/img_6988fc86e07cc.png"
+                    },
+                    "423": {
+                        "image": "uploads\/images\/img_6988fc86e4c6a.png"
+                    }
+                }
+            }
+        },
+        {
+            "id": "section_6988f50f8b189",
+            "type": "gallery",
+            "order": 6,
+            "data": {
+                "title": "",
+                "items": {
+                    "459": {
+                        "image": "uploads\/images\/img_6988fcab2641e.jpg"
+                    },
+                    "64": {
+                        "image": "uploads\/images\/img_6988fcb255310.jpg"
+                    },
+                    "469": {
+                        "image": "uploads\/images\/img_6988fcb5839c8.jpg"
+                    },
+                    "590": {
+                        "image": "uploads\/images\/img_6988fd0439ef4.jpg"
+                    }
+                }
+            }
+        },
+        {
+            "id": "section_6985ae8e68bd3",
+            "type": "process",
+            "order": 7,
+            "data": {
+                "title": "HOW THE PROCESS WORKS",
+                "items": {
+                    "481": {
+                        "title": "Free initial consultation",
+                        "text": ""
+                    },
+                    "169": {
+                        "title": "Medical evaluation & neurological assessment",
+                        "text": ""
+                    },
+                    "844": {
+                        "title": "Personalized supportive program",
+                        "text": ""
+                    },
+                    "196": {
+                        "title": "Follow-up & aftercare support",
+                        "text": ""
+                    }
+                },
+                "cta_text": "Request a Free Initial Consultation",
+                "cta_link": "http:\/\/localhost:8000\/#contact_1"
+            }
+        },
+        {
+            "id": "section_6985aeccb74a0",
+            "type": "testimonials",
+            "order": 8,
+            "data": {
+                "title": "Real Families. Real Experiences.",
+                "items": {
+                    "903": {
+                        "name": "Lydia Johson",
+                        "role": "Parent",
+                        "text": "Everyone is so warm, hardworking and welcoming. The team in You Clinic is very helpful and well-organized. They know what you need and come up with a solution immediately. Team work really makes the dream work, my son is now talking, eating and sleeping better.. and it’s only been a month! Can’t wait to see the future.. thank you million times"
+                    },
+                    "573": {
+                        "name": "Michelle",
+                        "role": "Parent",
+                        "text": "Treatment was very hopeful for us. We have seen some changes with our son in couple of weeks, waiting for the visible outcomes. The caring is perfect, very professional and technical team. 5 star for sure."
+                    },
+                    "388": {
+                        "name": "Ryan Douglas",
+                        "role": "Parent",
+                        "text": "The people at You Clinic were so helpful. My son is more focused and is making progress with his speech. We didn't expect to see this results so quickly. I recommend You Clinic to everyone looking for real results."
+                    },
+                    "14": {
+                        "name": "Jessica Adams",
+                        "role": "Parent",
+                        "text": "I have a non verbal son, he is the world to me and I was ready to try everything I am glad that it worked and now we can have little conversations and he can come to me and say “I was successful in school today, my teacher said so” this means everything… We are waiting to see more positive outcomes and we will inshAllah, thanks to everyone"
+                    },
+                    "505": {
+                        "name": "Aldus Jones",
+                        "role": "Parent",
+                        "text": "My dreams had come true! Our babygirl is now 5 years old and she started speaking, she started to pay attention to us. I was so afraid she was going to lose everything, she was completely in her world and didn't accept any interaction from anyone. Now she is making friends, she trusts us she talks to us. Thank you You Clinic, you changed our lives!"
+                    },
+                    "297": {
+                        "name": "Consumer",
+                        "role": "Parent",
+                        "text": "Hello, I'm Beatriz, and I wanted to share my experience at You Clinic. The staff is very professional, and I couldn't be happier with my results! I highly recommend it!"
+                    }
+                }
+            }
+        },
+        {
+            "id": "section_6985af2bae6fb",
+            "type": "vip_checklist",
+            "order": 9,
+            "data": {
+                "title": "VIP Medical Travel Support",
+                "content": "VIP Medical Travel Support",
+                "items": {
+                    "250": {
+                        "text": "Airport–hotel–clinic transfers"
+                    },
+                    "181": {
+                        "text": "4-star accommodation"
+                    },
+                    "986": {
+                        "text": "Dedicated host"
+                    },
+                    "393": {
+                        "text": "Personalized scheduling"
+                    },
+                    "812": {
+                        "text": "Free aftercare guidance"
+                    }
+                },
+                "cta_text": "Request a Free Initial Consultation",
+                "cta_link": "\/#contact_1"
+            }
+        },
+        {
+            "id": "section_6984f2e86bbdb",
+            "type": "faq",
+            "order": 10,
+            "data": {
+                "title": "FAQ",
+                "items": {
+                    "803": {
+                        "question": "Is this treatment safe?",
+                        "answer": "Our treatment is designed to be safe, utilizing a risk-free technique. We adhere to strict safety protocols and have a proven track record of successful procedures without significant side effects. Additionally, Turkey's healthcare system provides extra stringent oversight for treatments that could have potential side effects. The well-being of your loved one is our top priority, and we are dedicated to providing the safest possible care."
+                    },
+                    "935": {
+                        "question": "How long will the therapy last?",
+                        "answer": "Our Autism treatment typically lasts for 8 days. However, we offer flexible packages that can be tailored to fit your specific requests and needs, ensuring a personalized approach."
+                    },
+                    "253": {
+                        "question": "Is once enough?",
+                        "answer": "Yes, one visit can be sufficient for this treatment, though you are welcome to schedule more visits if you think additional sessions might help."
+                    },
+                    "225": {
+                        "question": "Are there any proven benefits for individuals with autism using this therapy?",
+                        "answer": "Yes, there are proven benefits for individuals with Autism using this therapy. Clinical studies and real-world experiences have demonstrated significant improvements in communication, social interactions, and behavior. Both research evidence and patient feedback reveal positive outcomes, showing that this therapy can lead to meaningful enhancements in various aspects of life for individuals with Autism."
+                    },
+                    "682": {
+                        "question": "How long does it take to see results from this therapy?",
+                        "answer": "The time it takes to see results from this therapy can vary depending on the individual and their environment after the treatment. Typically, you might start to notice improvements within 1 to 6 months. The exact timing can be influenced by the patient’s unique response to the therapy and the conditions they experience post-treatment."
+                    },
+                    "750": {
+                        "question": "How do patients typically respond to this therapy compared to traditional treatments for autism?",
+                        "answer": "Patients typically show very positive responses to this therapy compared to traditional treatments for Autism. Many individuals experience significant improvements in communication, social skills, and overall behavior. This therapy often leads to meaningful progress and can complement or enhance the benefits of conventional treatments. The additional improvements and positive outcomes observed with this therapy offer a valuable supplement to standard therapies and help advance overall therapeutic goals."
+                    }
+                }
+            }
+        },
+        {
+            "id": "section_6984f8ae80737",
+            "type": "founder",
+            "order": 11,
+            "data": {
+                "title": "Founder",
+                "quote": "Every child’s journey is unique. Our mission is to provide medically supervised,\r\npersonalized support in a safe and compassionate environment.",
+                "name": "Hakan Şen",
+                "role": "Founder",
+                "image": "uploads\/images\/img_6985b9a9cf8af.jpeg"
+            }
+        },
+        {
+            "id": "contact_1",
+            "type": "contact",
+            "order": 12,
+            "data": {
+                "title": "Contact Us",
+                "form_email": "info@youstemcell.com",
+                "description": "Take the First Step Toward Personalized Support"
+            }
+        }
+    ],
+    "settings": {
+        "title": "You Clinic",
+        "logo_type": "image",
+        "logo_text": "You Clinic, Turkey",
+        "logo_image": "uploads\/images\/logo_6984f54a5d46e.png",
+        "whatsapp": "905324867703",
+        "primary_color": "#004de6",
+        "secondary_color": "#117b83",
+        "header_links": {
+            "7": {
+                "text": "Home",
+                "url": "\/"
+            },
+            "9": {
+                "text": "Contact Us",
+                "url": "#contact_1"
+            },
+            "1770324340184": {
+                "text": "FAQ",
+                "url": "#section_6984f2e86bbdb"
+            },
+            "1770370510991": {
+                "text": "About Us",
+                "url": "http:\/\/localhost:8000\/page.php?id=about-us"
+            }
+        },
+        "footer": {
+            "columns": {
+                "col_1770324629617": {
+                    "title": "",
+                    "type": "links",
+                    "content": {
+                        "blink_1770325123122": {
+                            "text": "About Us",
+                            "url": "\/page.php?id=about-us"
+                        },
+                        "blink_1770325140822": {
+                            "text": "Privacy & Terms",
+                            "url": "\/page.php?id=privacy-settings"
+                        },
+                        "blink_1770456229475": {
+                            "text": "Home",
+                            "url": "\/"
+                        }
+                    }
+                },
+                "col_1770456236327": {
+                    "title": "Address:",
+                    "type": "text",
+                    "content": "Kazımdirik Mahallesi, 296.sk, No:8, D:315, Folkart Time Bornova Sitesi Ofis Blok 1, Bornova\/İzmir"
+                }
+            },
+            "copyright": "All rights reserved."
+        },
+        "header_cta_text": "Get Started",
+        "header_cta_link": "#contact_1",
+        "favicon": "uploads\/images\/favicon_698707d01c26d.png"
+    },
+    "pages": {
+        "about-us": {
+            "title": "About Us",
+            "sections": [
+                {
+                    "id": "section_69850155e6195",
+                    "type": "content",
+                    "order": 0,
+                    "data": {
+                        "title": "You Clinic",
+                        "content": "<p>Based in the vibrant city of Izmir, Turkey, You Clinic is a premier center specializing in cutting-edge regenerative medicine and advanced neuro-therapies.<\/p><p><br><\/p><p>Our mission is to bridge the gap between biological potential and functional recovery by providing highly personalized treatment protocols.<\/p>",
+                        "image": "uploads\/images\/img_698702fa26306.png",
+                        "align": "left"
+                    }
+                },
+                {
+                    "id": "section_69870347f206a",
+                    "type": "gallery",
+                    "order": 1,
+                    "data": {
+                        "title": "",
+                        "items": {
+                            "288": {
+                                "image": "uploads\/images\/img_6987034e76a5e.jpg"
+                            },
+                            "18": {
+                                "image": "uploads\/images\/img_6987035392a63.jpeg"
+                            },
+                            "952": {
+                                "image": "uploads\/images\/img_69870357a6c04.jpeg"
+                            },
+                            "619": {
+                                "image": "uploads\/images\/img_6987035a16057.jpeg"
+                            },
+                            "698": {
+                                "image": "uploads\/images\/img_6987035d40245.jpeg"
+                            },
+                            "938": {
+                                "image": "uploads\/images\/img_6987035f7d7df.jpg"
+                            }
+                        }
+                    }
+                }
+            ]
+        },
+        "privacy-settings": {
+            "title": "Privacy Settings",
+            "sections": [
+                {
+                    "id": "section_698703825627a",
+                    "type": "content_text",
+                    "order": 0,
+                    "data": {
+                        "title": "",
+                        "content": "<p>Data Protection &amp; Confidentiality At You StemCell Clinic, we are committed to protecting your personal and medical information. All data processed through our systems is encrypted and managed according to GDPR and KVKK regulations to ensure your peace of mind throughout your journey in İzmir.<\/p>",
+                        "align": "center"
+                    }
+                }
+            ]
+        }
+    }
+}
