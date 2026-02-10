@@ -25,6 +25,23 @@ $logo_image = $settings['logo_image'] ?? '';
     <style>
         body { font-family: 'Inter', sans-serif; }
     </style>
+    <!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1097451335286095');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1097451335286095&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
 </head>
 <body class="text-gray-800 antialiased">
     <script>
@@ -186,5 +203,45 @@ $logo_image = $settings['logo_image'] ?? '';
         <a href="<?php echo $settings['header_cta_link'] ?? '#contact_1'; ?>" class="bg-blue-600 text-white px-6 py-2 rounded-full font-bold text-sm">Start Now</a>
     </div>
 
+    <!-- Load Modal Component -->
+    <?php include 'components/modal_contact.php'; ?>
+
+    <script>
+        // Use event delegation on the document to handle all clicks
+        document.addEventListener('click', function(e) {
+            // Find the closest anchor tag
+            const link = e.target.closest('a');
+            
+            // If a link was clicked and it has a hash
+            if (link && link.hash) {
+                // Check if it points to contact (e.g. #contact, #contact_1)
+                if (link.hash.startsWith('#contact')) {
+                    // Only prevent default if the modal function exists
+                    if (typeof openContactModal === 'function') {
+                        e.preventDefault();
+                        openContactModal();
+                    }
+                }
+            }
+        });
+
+        // Create a function to handle hash checks
+        function checkHashForModal() {
+            if (window.location.hash && window.location.hash.startsWith('#contact')) {
+                 // Small delay to ensure modal is ready
+                setTimeout(function() {
+                    if (typeof openContactModal === 'function') {
+                        openContactModal();
+                    }
+                }, 100);
+            }
+        }
+
+        // Open modal if page loads with #contact hash
+        document.addEventListener('DOMContentLoaded', checkHashForModal);
+        
+        // Open modal if hash changes (e.g. back button or manual URL change)
+        window.addEventListener('hashchange', checkHashForModal);
+    </script>
 </body>
 </html>

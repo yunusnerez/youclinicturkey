@@ -29,7 +29,7 @@
                     }
                 },
                 "primary_btn_text": "Request a Free Initial Consultation",
-                "primary_btn_link": "http:\/\/localhost:8000\/#contact_1",
+                "primary_btn_link": "#contact",
                 "secondary_btn_text": "WhatsApp - Talk to our Medical Team",
                 "secondary_btn_link": "https:\/\/wa.link\/t172uh"
             }
@@ -402,7 +402,7 @@
             "copyright": "All rights reserved."
         },
         "header_cta_text": "Get Started",
-        "header_cta_link": "#contact_1",
+        "header_cta_link": "#contact",
         "favicon": "uploads\/images\/favicon_698707d01c26d.png"
     },
     "pages": {
