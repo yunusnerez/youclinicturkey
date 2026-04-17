@@ -23,6 +23,22 @@ if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
     exit;
 }
 
+// Google reCAPTCHA Verification
+$recaptcha_response = $_POST['g-recaptcha-response'] ?? '';
+if (empty($recaptcha_response)) {
+    echo json_encode(['success' => false, 'message' => 'Please complete the reCAPTCHA verification.']);
+    exit;
+}
+
+$recaptcha_secret = '6LdY6rssAAAAAGQgOtzmjj14WiMFKyG4ELJ7NTHX';
+$verify_response = file_get_contents('https://www.google.com/recaptcha/api/siteverify?secret=' . $recaptcha_secret . '&response=' . $recaptcha_response);
+$response_data = json_decode($verify_response);
+
+if (!$response_data->success) {
+    echo json_encode(['success' => false, 'message' => 'reCAPTCHA verification failed. Please try again.']);
+    exit;
+}
+
 // Get the target email from the section data
 $data = get_data();
 $target_email = '';

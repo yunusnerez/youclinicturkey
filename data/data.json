@@ -9,22 +9,21 @@
     },
     "sections": [
         {
-            "id": "section_6984f6d2a1ba2",
-            "type": "hero_split",
+            "id": "section_69a13e9cd5af2",
+            "type": "hero_split_form",
             "order": 0,
             "data": {
                 "title": "Personalized Neurological Support for Children with Autism",
                 "subtitle_highlight": "",
-                "description": "A multidisciplinary Neurological Support for Children with Autism",
-                "image": "uploads\/images\/img_6986ff2f99ddd.jpg",
+                "description": "A calm, structured first step for families — Izmir, Turkey.",
                 "bullets": {
-                    "384": {
+                    "537": {
                         "text": "Personalized neurological evaluation"
                     },
-                    "965": {
+                    "787": {
                         "text": "Multidisciplinary medical approach"
                     },
-                    "778": {
+                    "562": {
                         "text": "Supportive, non-one-size-fits-all programs"
                     }
                 },
@@ -37,7 +36,7 @@
         {
             "id": "section_6984f7482f09f",
             "type": "trust_strip",
-            "order": 1,
+            "order": 2,
             "data": {
                 "title": "TRUST",
                 "items": {
@@ -63,7 +62,7 @@
         {
             "id": "section_6985ac9774fcd",
             "type": "content",
-            "order": 2,
+            "order": 3,
             "data": {
                 "title": "WHO THIS IS FOR",
                 "content": "<p>Who Can Benefit from Our Supportive Programs?<\/p><p><br><\/p><p>- Children with autism spectrum conditions<\/p><p>- Children experiencing attention &amp; communication challenges<\/p><p>- Families seeking a personalized, medically supervised approach<\/p>",
@@ -74,11 +73,11 @@
         {
             "id": "section_6985acfb67a8d",
             "type": "cta",
-            "order": 3,
+            "order": 4,
             "data": {
                 "title": "",
                 "text": "Request a Free Initial Consultation",
-                "link": "http:\/\/localhost:8000\/#contact_1",
+                "link": "#contact",
                 "style": "primary",
                 "align": "center",
                 "bg_color": "bg-gray-50"
@@ -87,18 +86,39 @@
         {
             "id": "section_6988f295b29f2",
             "type": "content",
-            "order": 4,
+            "order": 5,
             "data": {
                 "title": "WHAT MAKES YOU CLINIC DIFFERENT",
-                "content": "<p>Why Families Choose You Clinic&nbsp;<\/p><p><br><\/p><p>- Personalized Treatment Plans<\/p><p>- Neurologis<\/p><p>- Led Evaluation<\/p><p>- Multidisciplinary Approach<\/p><p>- Ongoing Medical Supervision<\/p>",
-                "image": "uploads\/images\/img_6988f44b78487.jpg",
+                "content": "<p>Why Families Choose You Clinic&nbsp;<\/p><p><br><\/p><p>- Personalized Treatment Plans<\/p><p>- Neurologis<\/p><p>- Led Evaluation<\/p><p>- Multidisciplinary Approach<\/p><p>- Ongoing Medical Supervision<\/p><p>- Competitive Prices Starting from £3,000<\/p>",
+                "image": "uploads\/images\/img_69a035a46a283.jpg",
                 "align": "right"
+            }
+        },
+        {
+            "id": "section_6989d3ce98f6d",
+            "type": "specialists",
+            "order": 6,
+            "data": {
+                "title": "Our Medical Team",
+                "content": "",
+                "items": {
+                    "852": {
+                        "image": "uploads\/images\/img_69a035b1a5fde.png",
+                        "name": "M.Anıl Gürkan",
+                        "role": "Specialist Neurologist"
+                    },
+                    "276": {
+                        "image": "uploads\/images\/img_69a035b5b29e5.png",
+                        "name": "Başak Karaşahin İnevi",
+                        "role": "Anesthesiologist"
+                    }
+                }
             }
         },
         {
             "id": "section_6988fb37c3ddc",
             "type": "certificates",
-            "order": 5,
+            "order": 7,
             "data": {
                 "title": "CERTIFICATIONS",
                 "items": {
@@ -118,31 +138,9 @@
             }
         },
         {
-            "id": "section_6988f50f8b189",
-            "type": "gallery",
-            "order": 6,
-            "data": {
-                "title": "",
-                "items": {
-                    "459": {
-                        "image": "uploads\/images\/img_6988fcab2641e.jpg"
-                    },
-                    "64": {
-                        "image": "uploads\/images\/img_6988fcb255310.jpg"
-                    },
-                    "469": {
-                        "image": "uploads\/images\/img_6988fcb5839c8.jpg"
-                    },
-                    "590": {
-                        "image": "uploads\/images\/img_6988fd0439ef4.jpg"
-                    }
-                }
-            }
-        },
-        {
             "id": "section_6985ae8e68bd3",
             "type": "process",
-            "order": 7,
+            "order": 9,
             "data": {
                 "title": "HOW THE PROCESS WORKS",
                 "items": {
@@ -164,34 +162,13 @@
                     }
                 },
                 "cta_text": "Request a Free Initial Consultation",
-                "cta_link": "http:\/\/localhost:8000\/#contact_1"
+                "cta_link": "#contact"
             }
         },
         {
-            "id": "section_6989ce59de6dd",
-            "type": "specialists",
-            "order": 8,
-            "data": {
-                "title": "Our Medical Team",
-                "content": "",
-                "items": {
-                    "203": {
-                        "image": "uploads\/images\/img_6989cea335f09.jpg",
-                        "name": "",
-                        "role": "Specialist Neurologist"
-                    },
-                    "356": {
-                        "image": "uploads\/images\/img_6989ceb5e07ed.jpg",
-                        "name": "",
-                        "role": "Anesthesiologist"
-                    }
-                }
-            }
-        },
-        {
-            "id": "section_6989cc6ab7125",
+            "id": "section_6989dda275a1a",
             "type": "video",
-            "order": 9,
+            "order": 10,
             "data": {
                 "title": "Video Gallery",
                 "content": "",
@@ -199,24 +176,28 @@
                 "video_align": "center",
                 "layout": "slider",
                 "items": {
-                    "261": {
-                        "thumbnail": "https:\/\/www.instagram.com\/p\/DUc033PCKrv\/",
+                    "168": {
+                        "thumbnail": "https:\/\/www.instagram.com\/p\/DUDMDJGCJHc\/",
                         "caption": ""
                     },
-                    "978": {
-                        "thumbnail": "https:\/\/www.instagram.com\/p\/DUU-2xLiKI8\/",
+                    "913": {
+                        "thumbnail": "https:\/\/www.instagram.com\/p\/DSHVJitCANL\/",
                         "caption": ""
                     },
-                    "347": {
-                        "thumbnail": "https:\/\/www.instagram.com\/p\/DUKuex9iCwW\/",
+                    "373": {
+                        "thumbnail": "https:\/\/www.instagram.com\/p\/DQ4D1gcCKVN\/",
                         "caption": ""
                     },
-                    "94": {
-                        "thumbnail": "https:\/\/www.instagram.com\/p\/DTrv27fCC-T\/",
+                    "381": {
+                        "thumbnail": "https:\/\/www.instagram.com\/p\/DN7w53LiCCi\/",
                         "caption": ""
                     },
-                    "319": {
-                        "thumbnail": "https:\/\/www.instagram.com\/p\/DTZ7NXwiJy9\/",
+                    "828": {
+                        "thumbnail": "https:\/\/www.instagram.com\/p\/DN0nLUE0MTQ\/",
+                        "caption": ""
+                    },
+                    "442": {
+                        "thumbnail": "https:\/\/www.instagram.com\/p\/DNXeRBgooIi\/",
                         "caption": ""
                     }
                 }
@@ -225,39 +206,45 @@
         {
             "id": "section_6985aeccb74a0",
             "type": "testimonials",
-            "order": 10,
+            "order": 11,
             "data": {
                 "title": "Real Families. Real Experiences.",
                 "items": {
                     "903": {
-                        "name": "Lydia Johson",
-                        "role": "Parent",
-                        "text": "Everyone is so warm, hardworking and welcoming. The team in You Clinic is very helpful and well-organized. They know what you need and come up with a solution immediately. Team work really makes the dream work, my son is now talking, eating and sleeping better.. and it’s only been a month! Can’t wait to see the future.. thank you million times"
+                        "name": "Isabel from Romania",
+                        "role": "Mother",
+                        "stars": "0",
+                        "text": "I'm extremely satisfied with the entire experience I've had so far."
                     },
                     "573": {
-                        "name": "Michelle",
-                        "role": "Parent",
-                        "text": "Treatment was very hopeful for us. We have seen some changes with our son in couple of weeks, waiting for the visible outcomes. The caring is perfect, very professional and technical team. 5 star for sure."
+                        "name": "Faye from UK",
+                        "role": "Mother",
+                        "stars": "0",
+                        "text": "We've seen amazing results so far and we're not even got home yet. It's a great start and we're looking forward to seeing more."
                     },
                     "388": {
-                        "name": "Ryan Douglas",
-                        "role": "Parent",
-                        "text": "The people at You Clinic were so helpful. My son is more focused and is making progress with his speech. We didn't expect to see this results so quickly. I recommend You Clinic to everyone looking for real results."
+                        "name": "Matthew from Australia",
+                        "role": "Father",
+                        "stars": "0",
+                        "text": "After the first few days we've seen good results in eye contact, pronounce and imitation skills. We're happy that we made a good foundation to build upon it."
                     },
                     "14": {
-                        "name": "Jessica Adams",
-                        "role": "Parent",
-                        "text": "I have a non verbal son, he is the world to me and I was ready to try everything I am glad that it worked and now we can have little conversations and he can come to me and say “I was successful in school today, my teacher said so” this means everything… We are waiting to see more positive outcomes and we will inshAllah, thanks to everyone"
+                        "name": "Salwa from UK",
+                        "role": "Mother",
+                        "stars": "0",
+                        "text": "I'm so happy to find this clinic. Everything was amazing, they were so professional. We've seen some improvements in a week and we're so grateful."
                     },
                     "505": {
-                        "name": "Aldus Jones",
-                        "role": "Parent",
-                        "text": "My dreams had come true! Our babygirl is now 5 years old and she started speaking, she started to pay attention to us. I was so afraid she was going to lose everything, she was completely in her world and didn't accept any interaction from anyone. Now she is making friends, she trusts us she talks to us. Thank you You Clinic, you changed our lives!"
+                        "name": "Lana from UK",
+                        "role": "Mother",
+                        "stars": "0",
+                        "text": "It was great to see a professional look. We liked the environment. You can trust them, they were so helpful with all the questions. It's worth giving a try. "
                     },
                     "297": {
-                        "name": "Consumer",
-                        "role": "Parent",
-                        "text": "Hello, I'm Beatriz, and I wanted to share my experience at You Clinic. The staff is very professional, and I couldn't be happier with my results! I highly recommend it!"
+                        "name": "Anisha from UK",
+                        "role": "Mother",
+                        "stars": "0",
+                        "text": "Everyone was kind and helpful. The whole experience is good. The treatment met the expectations. It was absolutely brilliant. You're in good hands."
                     }
                 }
             }
@@ -265,7 +252,7 @@
         {
             "id": "section_6985af2bae6fb",
             "type": "vip_checklist",
-            "order": 11,
+            "order": 12,
             "data": {
                 "title": "VIP Medical Travel Support",
                 "content": "VIP Medical Travel Support",
@@ -287,13 +274,13 @@
                     }
                 },
                 "cta_text": "Request a Free Initial Consultation",
-                "cta_link": "\/#contact_1"
+                "cta_link": "#contact"
             }
         },
         {
             "id": "section_6984f2e86bbdb",
             "type": "faq",
-            "order": 12,
+            "order": 13,
             "data": {
                 "title": "FAQ",
                 "items": {
@@ -327,7 +314,7 @@
         {
             "id": "section_6984f8ae80737",
             "type": "founder",
-            "order": 13,
+            "order": 14,
             "data": {
                 "title": "Founder",
                 "quote": "Every child’s journey is unique. Our mission is to provide medically supervised,\r\npersonalized support in a safe and compassionate environment.",
@@ -339,7 +326,7 @@
         {
             "id": "contact_1",
             "type": "contact",
-            "order": 14,
+            "order": 15,
             "data": {
                 "title": "Contact Us",
                 "form_email": "info@youstemcell.com",
@@ -350,33 +337,16 @@
     "settings": {
         "title": "You Clinic",
         "logo_type": "image",
-        "logo_text": "You Clinic, Turkey",
+        "logo_text": "",
         "logo_image": "uploads\/images\/logo_6984f54a5d46e.png",
         "whatsapp": "905324867703",
         "primary_color": "#004de6",
         "secondary_color": "#117b83",
-        "header_links": {
-            "7": {
-                "text": "Home",
-                "url": "\/"
-            },
-            "9": {
-                "text": "Contact Us",
-                "url": "#contact_1"
-            },
-            "1770324340184": {
-                "text": "FAQ",
-                "url": "#section_6984f2e86bbdb"
-            },
-            "1770370510991": {
-                "text": "About Us",
-                "url": "http:\/\/localhost:8000\/page.php?id=about-us"
-            }
-        },
+        "header_links": [],
         "footer": {
             "columns": {
                 "col_1770324629617": {
-                    "title": "",
+                    "title": "Useful Links",
                     "type": "links",
                     "content": {
                         "blink_1770325123122": {
@@ -385,11 +355,23 @@
                         },
                         "blink_1770325140822": {
                             "text": "Privacy & Terms",
-                            "url": "\/page.php?id=privacy-settings"
+                            "url": "\/page.php?id=privacy-policy"
                         },
                         "blink_1770456229475": {
                             "text": "Home",
                             "url": "\/"
+                        },
+                        "blink_1770631261248": {
+                            "text": "Cookie Policy",
+                            "url": "\/page.php?id=cookie-policy"
+                        },
+                        "blink_1770660176035": {
+                            "text": "Terms of Use",
+                            "url": "\/page.php?id=terms-of-use"
+                        },
+                        "blink_1770660185201": {
+                            "text": "Personal Data Protection (KVKK)",
+                            "url": "\/page.php?id=personal-data-protection-kvkk"
                         }
                     }
                 },
@@ -401,9 +383,14 @@
             },
             "copyright": "All rights reserved."
         },
-        "header_cta_text": "Get Started",
+        "header_cta_text": "Free Consultation",
         "header_cta_link": "#contact",
-        "favicon": "uploads\/images\/favicon_698707d01c26d.png"
+        "favicon": "uploads\/images\/favicon_698707d01c26d.png",
+        "thank_you_title": "Thank You!",
+        "thank_you_message": "Your message has been received. We will be in touch with you shortly.",
+        "social_instagram": "https:\/\/www.instagram.com\/youclinictr",
+        "social_facebook": "https:\/\/www.facebook.com\/p\/You-Clinic-Turkey-61565153551079\/",
+        "social_youtube": ""
     },
     "pages": {
         "about-us": {
@@ -450,17 +437,62 @@
                 }
             ]
         },
-        "privacy-settings": {
-            "title": "Privacy Settings",
+        "privacy-policy": {
+            "title": "Privacy Policy",
             "sections": [
                 {
-                    "id": "section_698703825627a",
+                    "id": "section_6989afb29cec6",
+                    "type": "content_text",
+                    "order": 0,
+                    "data": {
+                        "title": "Privacy Policy",
+                        "content": "<p>Last Updated: 09.02.2026<\/p><p><br><\/p><p>At You Clinic, accessible from youclinic.org, one of our main priorities is the privacy of our visitors. This Privacy Policy document contains types of information that is collected and recorded by our website and how we use it.<\/p><p><br><\/p><p>1. Information We Collect<\/p><p><br><\/p><p>The personal information that you are asked to provide, and the reasons why you are asked to provide it, will be made clear to you at the point we ask you to provide your personal information.<\/p><p><br><\/p><p>Contact Information: Name, email address, and phone number.<\/p><p><br><\/p><p>Health Information: Any details regarding diagnosis (Autism, CP, etc.) or treatment history provided via our consultation forms.<\/p><p><br><\/p><p>Technical Data: IP address, browser type, and usage patterns collected via Meta Pixel.<\/p><p><br><\/p><p>2. How We Use Your Information<\/p><p><br><\/p><p>We use the information we collect in various ways, including to:<\/p><p><br><\/p><p>Provide, operate, and maintain our website.<\/p><p><br><\/p><p>Process your free consultation requests and plan potential treatment cycles.<\/p><p><br><\/p><p>Communicate with you, either directly or through one of our partners.<\/p><p><br><\/p><p>Send you targeted advertisements via Meta (Instagram\/Facebook) and Google based on your interests.<\/p><p><br><\/p><p>3. Data Storage (JSON-Based)<\/p><p><br><\/p><p>Your personal data is stored securely on our servers using file-based systems (JSON format). We implement necessary security measures to prevent unauthorized access or disclosure of your data.<\/p><p><br><\/p><p>4. Third-Party Privacy Policies<\/p><p><br><\/p><p>Our Privacy Policy does not apply to other advertisers or websites. Thus, we are advising you to consult the respective Privacy Policies of these third-party ad servers (such as Meta and Google) for more detailed information.<\/p><p><br><\/p><p>5. GDPR &amp; Data Protection Rights<\/p><p><br><\/p><p>We would like to make sure you are fully aware of all of your data protection rights. Every user is entitled to the following:<\/p><p><br><\/p><p>The right to access – You have the right to request copies of your personal data.<\/p><p><br><\/p><p>The right to rectification – You have the right to request that we correct any information you believe is inaccurate.<\/p><p><br><\/p><p>The right to erasure – You have the right to request that we erase your personal data, under certain conditions.<\/p>",
+                        "align": "left"
+                    }
+                }
+            ]
+        },
+        "cookie-policy": {
+            "title": "Cookie Policy",
+            "sections": [
+                {
+                    "id": "section_6989b037eaccc",
+                    "type": "content_text",
+                    "order": 0,
+                    "data": {
+                        "title": "Cookie Policy",
+                        "content": "<p>1. What Are Cookies?<\/p><p><br><\/p><p>As is common practice with almost all professional websites, this site uses cookies, which are tiny files that are downloaded to your computer, to improve your experience.<\/p><p><br><\/p><p>2. How We Use Cookies<\/p><p><br><\/p><p>We use cookies for a variety of reasons detailed below:<\/p><p><br><\/p><p>Necessary Cookies: Required for the operation of our forms and basic site functions.<\/p><p><br><\/p><p>Analytics Cookies (Google Tag Manager): These help us understand how our visitors use the site and where we can improve.<\/p><p><br><\/p><p>Targeting Cookies (Meta Pixel): These allow us to deliver relevant advertisements to you on Meta platforms based on your interactions with our site.<\/p><p><br><\/p><p>3. Disabling Cookies<\/p><p><br><\/p><p>You can prevent the setting of cookies by adjusting the settings on your browser. Be aware that disabling cookies will affect the functionality of this and many other websites that you visit.<\/p>",
+                        "align": "left"
+                    }
+                }
+            ]
+        },
+        "terms-of-use": {
+            "title": "Terms of Use",
+            "sections": [
+                {
+                    "id": "section_698a20cc75cae",
                     "type": "content_text",
                     "order": 0,
                     "data": {
                         "title": "",
-                        "content": "<p>Data Protection &amp; Confidentiality At You StemCell Clinic, we are committed to protecting your personal and medical information. All data processed through our systems is encrypted and managed according to GDPR and KVKK regulations to ensure your peace of mind throughout your journey in İzmir.<\/p>",
-                        "align": "center"
+                        "content": "<p><strong>Scope and Amendments<\/strong><\/p><p>These Terms of Use set forth the rules you must comply with when using the website located at youclinic.org. Please read these terms carefully before continuing to use the website.<\/p><p><br><\/p><p>The website youclinic.org is operated by You Clinic. These Terms of Use define the rules applicable during the use of the website and the rights and obligations of the parties. By continuing to use the website, you are deemed to have accepted these Terms of Use.<\/p><p><br><\/p><p><strong>Service Content and Use<\/strong><\/p><p>The services provided through this website are designed to be used in compliance with applicable laws and regulations. Users are obliged to comply with all applicable laws, statutes, regulations, international agreements, and customary rules while using the website.<\/p><p><br><\/p><p>You Clinic reserves the right to modify, suspend, or terminate its services at any time, for any reason, without prior notice.<\/p><p><br><\/p><p>User Obligations<\/p><p>Users of this website are obliged to comply with the following rules:<\/p><p><br><\/p><p>Not to share content that is unlawful or constitutes a criminal offense.<\/p><p><br><\/p><p>Not to engage in actions that infringe the intellectual property rights of third parties.<\/p><p><br><\/p><p>Not to distribute malicious software or exploit security vulnerabilities.<\/p><p><br><\/p><p>Not to misuse the services or use them for purposes contrary to their intended use.<\/p><p><br><\/p><p>Not to engage in behavior that prevents other users from benefiting from the services provided.<\/p><p><br><\/p><p>Privacy Policy<\/p><p>By continuing to use this website, you are deemed to have accepted our Privacy Policy. For detailed information on how your personal data is collected, used, and protected, please review our Privacy Policy.<\/p><p><br><\/p><p>Intellectual Property Rights<\/p><p>All content, design, logos, software, and other materials available on the website are the intellectual property of You Clinic and are protected under applicable intellectual property and copyright laws. Unauthorized use, copying, reproduction, modification, or distribution of these materials is strictly prohibited.<\/p><p><br><\/p><p>General Provisions<\/p><p>All users agree and undertake to use the website in a lawful and ethical manner, solely for personal purposes, and not to engage in actions that infringe upon the rights of third parties.<\/p><p><br><\/p><p>Users bear full legal and criminal responsibility for their actions and transactions carried out on the website.<\/p><p><br><\/p><p>While we make reasonable efforts to ensure the accuracy and currency of the information on the website, such information may lag behind actual changes and may contain discrepancies.<\/p><p><br><\/p><p>The website may contain hyperlinks to third-party websites, applications, or platforms operated by third parties whose content is not controlled by us. You Clinic is only responsible for providing access to such links and assumes no responsibility for their content.<\/p><p><br><\/p><p>Although we take reasonable measures to keep the website free from viruses, we do not guarantee that it is completely virus-free. Users are responsible for taking necessary precautions when downloading data.<\/p><p><br><\/p><p>Limitation of Liability<\/p><p>You Clinic shall not be held liable for any direct, indirect, special, incidental, or punitive damages arising from the use of the website. The website is provided on an “as is” basis, and no guarantee is given that it will operate uninterrupted or error-free.<\/p><p><br><\/p><p>Dispute Resolution<\/p><p>Any disputes arising from the use of this website shall be subject to the exclusive jurisdiction of the Istanbul Courts and Enforcement Offices, and these Terms of Use shall be governed by and interpreted in accordance with the laws of the Republic of Türkiye.<\/p><p><br><\/p><p>Final Provisions<\/p><p>These Terms of Use entered into force on March 25, 2025. By continuing to use the website, you are deemed to have accepted these Terms of Use. If any provision of these Terms of Use is deemed invalid, such invalidity shall not affect the validity of the remaining provisions.<\/p>",
+                        "align": "left"
+                    }
+                }
+            ]
+        },
+        "personal-data-protection-kvkk": {
+            "title": "Personal Data Protection (KVKK)",
+            "sections": [
+                {
+                    "id": "section_698a212fe6f9e",
+                    "type": "content_text",
+                    "order": 0,
+                    "data": {
+                        "title": "",
+                        "content": "<p><strong>1. Data Controller<\/strong><\/p><p>As You Clinic, in accordance with the Turkish Personal Data Protection Law No. 6698 (“KVKK”), your personal data may be processed within the scope described below in our capacity as the data controller.<\/p><p><br><\/p><p><strong>2. Purposes of Processing Personal Data<\/strong><\/p><p>Your collected personal data is processed for the following purposes:<\/p><p><br><\/p><p>Managing healthcare-related information and content services,<\/p><p><br><\/p><p>Improving and developing the services provided,<\/p><p><br><\/p><p>Ensuring user and platform security,<\/p><p><br><\/p><p>Fulfilling legal obligations,<\/p><p><br><\/p><p>Carrying out communication activities.<\/p><p><br><\/p><p><strong>3. Transfer of Personal Data<\/strong><\/p><p>Your personal data may be transferred, in line with the purposes stated above and in accordance with Articles 8 and 9 of the KVKK, to our business partners, suppliers, legally authorized public institutions, and private persons, to the extent necessary.<\/p><p><br><\/p><p><strong>4. Method and Legal Basis for Collecting Personal Data<\/strong><\/p><p>Your personal data is collected electronically through our website, digital platforms, and other communication channels. Such data is processed based on the legal grounds of performance of a contract, compliance with legal obligations, and the legitimate interests of the data controller.<\/p><p><br><\/p><p><strong>5. Your Rights Under KVKK<\/strong><\/p><p>Pursuant to Article 11 of the KVKK, you have the right to apply to us to:<\/p><p><br><\/p><p>Learn whether your personal data is processed,<\/p><p><br><\/p><p>Request information if your personal data has been processed,<\/p><p><br><\/p><p>Learn the purpose of processing and whether it is used in accordance with that purpose,<\/p><p><br><\/p><p>Know the third parties to whom personal data is transferred domestically or abroad,<\/p><p><br><\/p><p>Request correction of personal data if it is incomplete or inaccurately processed.<\/p>",
+                        "align": "left"
                     }
                 }
             ]

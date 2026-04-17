@@ -21,6 +21,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $settings['secondary_color'] = $_POST['secondary_color'] ?? '#1E40AF';
     $settings['header_links'] = $_POST['header_links'] ?? [];
     $settings['footer'] = $_POST['footer'] ?? [];
+
+    // Thank You Page & Social
+    $settings['thank_you_title'] = $_POST['thank_you_title'] ?? 'Thank You!';
+    $settings['thank_you_message'] = $_POST['thank_you_message'] ?? 'Your message has been received. We will be in touch with you shortly.';
+    $settings['social_instagram'] = $_POST['social_instagram'] ?? '';
+    $settings['social_facebook'] = $_POST['social_facebook'] ?? '';
+    $settings['social_youtube'] = $_POST['social_youtube'] ?? '';
     
     // Handle Logo Upload
     if (isset($_FILES['logo_image']) && $_FILES['logo_image']['error'] === UPLOAD_ERR_OK) {
@@ -215,8 +222,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                      <div id="header-links-container" class="space-y-2">
                         <?php 
                         $header_links = $settings['header_links'] ?? [];
-                        // Auto-populate if empty
-                        if (empty($header_links)) {
+                        // Auto-populate if not set
+                        if (!isset($settings['header_links'])) {
                              $sections = get_sorted_sections($data);
                              foreach($sections as $section) {
                                 if($section['type'] !== 'hero' && isset($section['data']['title'])) {
@@ -250,6 +257,35 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                      <button type="button" onclick="addHeaderLink()" class="mt-2 text-sm text-blue-600 font-bold">+ Add Menu Link</button>
                 </div>
 
+                <!-- Thank You Page & Social Media -->
+                <div class="border-t pt-6">
+                     <h2 class="text-lg font-bold text-gray-900 mb-4">Thank You Page & Social Media</h2>
+                     
+                     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-sm font-bold text-gray-700 mb-2">Page Title</label>
+                            <input type="text" name="thank_you_title" value="<?php echo htmlspecialchars($settings['thank_you_title'] ?? 'Thank You!'); ?>" class="w-full border p-2 rounded" placeholder="Thank You!">
+                        </div>
+                        <div class="md:col-span-2">
+                            <label class="block text-sm font-bold text-gray-700 mb-2">Success Message</label>
+                            <textarea name="thank_you_message" class="w-full border p-2 rounded" rows="3" placeholder="Your message has been received..."><?php echo htmlspecialchars($settings['thank_you_message'] ?? 'Your message has been received. We will be in touch with you shortly.'); ?></textarea>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-bold text-gray-700 mb-2"><i class="fab fa-instagram text-pink-600 mr-1"></i> Instagram URL</label>
+                            <input type="text" name="social_instagram" value="<?php echo htmlspecialchars($settings['social_instagram'] ?? ''); ?>" class="w-full border p-2 rounded" placeholder="https://instagram.com/...">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold text-gray-700 mb-2"><i class="fab fa-facebook text-blue-600 mr-1"></i> Facebook URL</label>
+                            <input type="text" name="social_facebook" value="<?php echo htmlspecialchars($settings['social_facebook'] ?? ''); ?>" class="w-full border p-2 rounded" placeholder="https://facebook.com/...">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold text-gray-700 mb-2"><i class="fab fa-youtube text-red-600 mr-1"></i> YouTube URL</label>
+                            <input type="text" name="social_youtube" value="<?php echo htmlspecialchars($settings['social_youtube'] ?? ''); ?>" class="w-full border p-2 rounded" placeholder="https://youtube.com/...">
+                        </div>
+                     </div>
+                </div>
+
                 <!-- Footer Settings -->
                 <div class="border-t pt-6">
                      <h2 class="text-lg font-bold text-gray-900 mb-4">Footer Settings</h2>
@@ -258,8 +294,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                      <div id="footer-cols-container" class="space-y-4">
                          <?php 
                          $footer_cols = $settings['footer']['columns'] ?? [];
-                         // Migration for existing data if columns empty
-                         if(empty($footer_cols) && !empty($settings['footer']['col1_text'])) {
+                         // Migration for existing data if columns not set yet
+                         if(!isset($settings['footer']['columns']) && !empty($settings['footer']['col1_text'])) {
                              $footer_cols[] = ['type' => 'text', 'title' => 'About', 'content' => $settings['footer']['col1_text']];
                              $footer_cols[] = ['type' => 'links', 'title' => 'Quick Links', 'content' => ''];
                              $footer_cols[] = ['type' => 'text', 'title' => 'Contact', 'content' => $settings['footer']['col3_text']];

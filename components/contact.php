@@ -30,6 +30,9 @@ $data = $section['data'];
                 <div>
                     <textarea name="message" rows="4" placeholder="Message (Optional)" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
                 </div>
+                
+                <div class="g-recaptcha" data-sitekey="6LdY6rssAAAAAFcczz8IAz6nuJoy3VcjtVmBRD-y"></div>
+                
                 <div id="form-message-<?php echo $section['id']; ?>" class="hidden p-4 rounded-lg text-center font-bold"></div>
                 <button type="submit" class="w-full bg-blue-600 text-white font-bold py-4 rounded-lg hover:bg-blue-700 transition duration-300">
                     Send Message
@@ -95,9 +98,7 @@ $data = $section['data'];
             .then(data => {
                 msgDiv.classList.remove('hidden');
                 if(data.success) {
-                    msgDiv.classList.add('bg-green-100', 'text-green-700');
-                    msgDiv.innerHTML = data.message;
-                    form.reset();
+                    window.location.href = 'thank-you.php';
                 } else {
                     msgDiv.classList.add('bg-red-100', 'text-red-700');
                     msgDiv.innerHTML = data.message;

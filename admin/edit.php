@@ -247,6 +247,7 @@ $form_data = $section['data'];
                 <select name="type" class="w-full border p-2 rounded" onchange="window.location.href='edit.php?new=true<?php echo $page_slug ? '&page='.$page_slug : ''; ?>&type='+this.value">
                     <option value="hero" <?php echo ($type == 'hero') ? 'selected' : ''; ?>>Hero Slider (Centered)</option>
                     <option value="hero_split" <?php echo ($type == 'hero_split') ? 'selected' : ''; ?>>Hero Split (Modern)</option>
+                    <option value="hero_split_form" <?php echo ($type == 'hero_split_form') ? 'selected' : ''; ?>>Hero Split w/ Form</option>
                     <option value="trust_strip" <?php echo ($type == 'trust_strip') ? 'selected' : ''; ?>>Trust Strip (Icons)</option>
                     <option value="features" <?php echo ($type == 'features') ? 'selected' : ''; ?>>Features Grid</option>
                     <option value="content" <?php echo ($type == 'content') ? 'selected' : ''; ?>>Content Block (Text + Image)</option>
@@ -343,6 +344,55 @@ $form_data = $section['data'];
                     <script>
                         function addBullet() {
                             addItem('bullets-container', `
+                            <div class="flex gap-2">
+                                 <input type="text" name="data[bullets][{{INDEX}}][text]" value="" class="w-full border p-1 rounded" placeholder="New Bullet Point">
+                                 <button type="button" onclick="this.parentElement.remove()" class="text-red-500 font-bold">X</button>
+                             </div>
+                            `);
+                        }
+                    </script>
+
+                    <div class="grid grid-cols-2 gap-4 mt-4">
+                        <div>
+                            <label class="block text-sm font-bold text-gray-700">Primary Button</label>
+                            <input type="text" name="data[primary_btn_text]" value="<?php echo htmlspecialchars($form_data['primary_btn_text'] ?? ''); ?>" placeholder="Text" class="w-full border p-1 mb-1 rounded">
+                            <input type="text" name="data[primary_btn_link]" value="<?php echo htmlspecialchars($form_data['primary_btn_link'] ?? ''); ?>" placeholder="Link" class="w-full border p-1 rounded">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold text-gray-700">Secondary Button (WhatsApp)</label>
+                            <input type="text" name="data[secondary_btn_text]" value="<?php echo htmlspecialchars($form_data['secondary_btn_text'] ?? ''); ?>" placeholder="Text" class="w-full border p-1 mb-1 rounded">
+                            <input type="text" name="data[secondary_btn_link]" value="<?php echo htmlspecialchars($form_data['secondary_btn_link'] ?? ''); ?>" placeholder="Link (e.g. https://wa.me/...)" class="w-full border p-1 rounded">
+                        </div>
+                    </div>
+
+                <?php elseif($type === 'hero_split_form'): ?>
+                    <!-- Hero Split Form -->
+                     <div>
+                        <label class="block text-sm font-bold text-gray-700">Headline</label>
+                        <input type="text" name="data[title]" value="<?php echo htmlspecialchars($form_data['title'] ?? ''); ?>" class="w-full border p-2 rounded">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-bold text-gray-700">Highlighted Subtitle (Blue)</label>
+                        <input type="text" name="data[subtitle_highlight]" value="<?php echo htmlspecialchars($form_data['subtitle_highlight'] ?? ''); ?>" class="w-full border p-2 rounded">
+                    </div>
+                     <div>
+                        <label class="block text-sm font-bold text-gray-700">Description</label>
+                        <textarea name="data[description]" class="w-full border p-2 rounded" rows="3"><?php echo htmlspecialchars($form_data['description'] ?? ''); ?></textarea>
+                    </div>
+                    
+                    <label class="block text-sm font-bold text-gray-700 mt-4">Feature Bullets</label>
+                    <div id="form-bullets-container" class="space-y-2">
+                         <?php foreach(($form_data['bullets'] ?? []) as $i => $b): ?>
+                             <div class="flex gap-2">
+                                 <input type="text" name="data[bullets][<?php echo $i; ?>][text]" value="<?php echo htmlspecialchars($b['text']); ?>" class="w-full border p-1 rounded">
+                                 <button type="button" onclick="this.parentElement.remove()" class="text-red-500 font-bold">X</button>
+                             </div>
+                         <?php endforeach; ?>
+                    </div>
+                    <button type="button" onclick="addFormBullet()" class="text-sm text-blue-600 font-bold mt-1">+ Add Bullet</button>
+                    <script>
+                        function addFormBullet() {
+                            addItem('form-bullets-container', `
                             <div class="flex gap-2">
                                  <input type="text" name="data[bullets][{{INDEX}}][text]" value="" class="w-full border p-1 rounded" placeholder="New Bullet Point">
                                  <button type="button" onclick="this.parentElement.remove()" class="text-red-500 font-bold">X</button>
@@ -734,6 +784,14 @@ $form_data = $section['data'];
                         <div class="border p-4 rounded bg-gray-50 relative">
                             <input type="text" name="data[items][<?php echo $i; ?>][name]" value="<?php echo htmlspecialchars($item['name'] ?? ''); ?>" class="w-full mb-2 border p-1 rounded" placeholder="Name">
                             <input type="text" name="data[items][<?php echo $i; ?>][role]" value="<?php echo htmlspecialchars($item['role'] ?? ''); ?>" class="w-full mb-2 border p-1 rounded" placeholder="Role (e.g. Patient)">
+                            <select name="data[items][<?php echo $i; ?>][stars]" class="w-full mb-2 border p-1 rounded">
+                                <option value="5" <?php echo (($item['stars'] ?? '5') == '5') ? 'selected' : ''; ?>>5 Stars</option>
+                                <option value="4" <?php echo (($item['stars'] ?? '5') == '4') ? 'selected' : ''; ?>>4 Stars</option>
+                                <option value="3" <?php echo (($item['stars'] ?? '5') == '3') ? 'selected' : ''; ?>>3 Stars</option>
+                                <option value="2" <?php echo (($item['stars'] ?? '5') == '2') ? 'selected' : ''; ?>>2 Stars</option>
+                                <option value="1" <?php echo (($item['stars'] ?? '5') == '1') ? 'selected' : ''; ?>>1 Star</option>
+                                <option value="0" <?php echo (($item['stars'] ?? '5') == '0') ? 'selected' : ''; ?>>Hide Stars</option>
+                            </select>
                             <textarea name="data[items][<?php echo $i; ?>][text]" class="w-full border p-1 rounded" placeholder="Review"><?php echo htmlspecialchars($item['text'] ?? ''); ?></textarea>
                             <button type="button" onclick="this.parentElement.remove()" class="absolute top-2 right-2 text-red-500 font-bold">X</button>
                         </div>
@@ -746,6 +804,14 @@ $form_data = $section['data'];
                              <div class="border p-4 rounded bg-gray-50 relative">
                                 <input type="text" name="data[items][{{INDEX}}][name]" value="" class="w-full mb-2 border p-1 rounded" placeholder="Name">
                                 <input type="text" name="data[items][{{INDEX}}][role]" value="" class="w-full mb-2 border p-1 rounded" placeholder="Role (e.g. Patient)">
+                                <select name="data[items][{{INDEX}}][stars]" class="w-full mb-2 border p-1 rounded">
+                                    <option value="5" selected>5 Stars</option>
+                                    <option value="4">4 Stars</option>
+                                    <option value="3">3 Stars</option>
+                                    <option value="2">2 Stars</option>
+                                    <option value="1">1 Star</option>
+                                    <option value="0">Hide Stars</option>
+                                </select>
                                 <textarea name="data[items][{{INDEX}}][text]" class="w-full border p-1 rounded" placeholder="Review"></textarea>
                                 <button type="button" onclick="this.parentElement.remove()" class="absolute top-2 right-2 text-red-500 font-bold">X</button>
                             </div>`;

@@ -7,11 +7,21 @@ $data = $section['data'];
             <h2 class="text-3xl font-bold"><?php echo $data['title']; ?></h2>
         </div>
         <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <?php foreach(($data['items'] ?? []) as $item): ?>
+            <?php foreach(($data['items'] ?? []) as $item): 
+                $stars = isset($item['stars']) ? (int)$item['stars'] : 5;
+            ?>
             <div class="bg-white/10 backdrop-blur-sm p-8 rounded-2xl">
+                <?php if ($stars > 0): ?>
                 <div class="flex text-yellow-400 mb-4">
-                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    <?php for($i = 1; $i <= 5; $i++): ?>
+                        <?php if($i <= $stars): ?>
+                            <i class="fas fa-star"></i>
+                        <?php else: ?>
+                            <i class="far fa-star"></i>
+                        <?php endif; ?>
+                    <?php endfor; ?>
                 </div>
+                <?php endif; ?>
                 <p class="text-lg mb-6 leading-relaxed">"<?php echo $item['text']; ?>"</p>
                 <div>
                     <h4 class="font-bold text-xl"><?php echo $item['name']; ?></h4>

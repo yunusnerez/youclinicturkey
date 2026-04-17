@@ -47,6 +47,8 @@
                                     <textarea name="message" id="modal-message" rows="3" class="w-full px-4 py-2 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="How can we help you?"></textarea>
                                 </div>
                                 
+                                <div class="g-recaptcha" data-sitekey="6LdY6rssAAAAAFcczz8IAz6nuJoy3VcjtVmBRD-y"></div>
+                                
                                 <div id="modal-form-message" class="hidden p-3 rounded-lg text-center text-sm font-medium"></div>
 
                                 <div class="mt-5 sm:mt-6">
@@ -149,13 +151,7 @@
         .then(data => {
             msgDiv.classList.remove('hidden');
             if(data.success) {
-                msgDiv.className = 'p-3 rounded-lg text-center text-sm font-medium bg-green-100 text-green-700 block';
-                msgDiv.innerHTML = data.message;
-                form.reset();
-                setTimeout(() => {
-                    closeContactModal();
-                    msgDiv.classList.add('hidden');
-                }, 3000); // Close after 3 seconds
+                window.location.href = 'thank-you.php';
             } else {
                 msgDiv.className = 'p-3 rounded-lg text-center text-sm font-medium bg-red-100 text-red-700 block';
                 msgDiv.innerHTML = data.message;

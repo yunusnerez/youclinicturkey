@@ -16,6 +16,15 @@ $logo_image = $settings['logo_image'] ?? '';
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?php echo htmlspecialchars($site_title); ?></title>
+    
+    <!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-TQ54J5WB');</script>
+<!-- End Google Tag Manager -->
+
     <?php if(!empty($settings['favicon'])): ?>
         <link rel="icon" href="<?php echo htmlspecialchars($settings['favicon']); ?>">
     <?php endif; ?>
@@ -25,6 +34,8 @@ $logo_image = $settings['logo_image'] ?? '';
     <style>
         body { font-family: 'Inter', sans-serif; }
     </style>
+    <!-- Google reCAPTCHA -->
+    <script src="https://www.google.com/recaptcha/api.js" async defer></script>
     <!-- Meta Pixel Code -->
 <script>
 !function(f,b,e,v,n,t,s)
@@ -44,6 +55,11 @@ src="https://www.facebook.com/tr?id=1097451335286095&ev=PageView&noscript=1"
 <!-- End Meta Pixel Code -->
 </head>
 <body class="text-gray-800 antialiased">
+    <!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TQ54J5WB"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
     <script>
         tailwind.config = {
             theme: {
@@ -75,8 +91,8 @@ src="https://www.facebook.com/tr?id=1097451335286095&ev=PageView&noscript=1"
                 <nav class="hidden md:flex space-x-8">
                     <?php 
                     $header_links = $settings['header_links'] ?? [];
-                    // Fallback if empty: Generate from sections (migration/backward compatibility)
-                    if (empty($header_links)) {
+                    // Fallback if not set: Generate from sections (migration/backward compatibility)
+                    if (!isset($settings['header_links'])) {
                         foreach($sections as $section) {
                             if($section['type'] !== 'hero' && isset($section['data']['title'])) {
                                 $header_links[] = ['text' => $section['data']['title'], 'url' => '#' . $section['id']];
@@ -141,13 +157,13 @@ src="https://www.facebook.com/tr?id=1097451335286095&ev=PageView&noscript=1"
                 $footer_cols = $settings['footer']['columns'] ?? [];
                 
                 // Fallback for unset settings (standard view)
-                if (empty($footer_cols)) {
+                if (!isset($settings['footer']['columns'])) {
                     // Col 1 (About)
                     echo '<div><h4 class="text-lg font-semibold mb-4">About</h4><p class="text-gray-400">'. nl2br(htmlspecialchars($settings['footer']['col1_text'] ?? 'Your health journey starts here.')) . '</p></div>';
                     // Col 2 (Links)
                     echo '<div><h4 class="text-lg font-semibold mb-4">Quick Links</h4><ul class="space-y-2 text-gray-400">';
                     $f_links = $settings['header_links'] ?? [];
-                     if (empty($f_links)) {
+                     if (!isset($settings['header_links'])) {
                         foreach($sections as $section) {
                             if($section['type'] !== 'hero' && isset($section['data']['title'])) {
                                 $f_links[] = ['text' => $section['data']['title'], 'url' => '#' . $section['id']];
@@ -168,6 +184,32 @@ src="https://www.facebook.com/tr?id=1097451335286095&ev=PageView&noscript=1"
                     <h4 class="text-lg font-semibold mb-4"><?php echo htmlspecialchars($col['title']); ?></h4>
                     <?php if(($col['type'] ?? 'text') === 'text'): ?>
                         <p class="text-gray-400"><?php echo nl2br(htmlspecialchars(is_string($col['content']) ? $col['content'] : '')); ?></p>
+                        
+                        <?php if($col['title'] === 'Address:'): ?>
+                            <div class="mt-6">
+                                <h4 class="text-lg font-semibold mb-4">Social Media</h4>
+                                <div class="flex gap-4 justify-center md:justify-start">
+                                    <?php if(!empty($settings['social_instagram'])): ?>
+                                    <a href="<?php echo htmlspecialchars($settings['social_instagram']); ?>" target="_blank" class="text-gray-400 hover:text-pink-500 transition text-2xl">
+                                        <i class="fab fa-instagram"></i>
+                                    </a>
+                                    <?php endif; ?>
+                                    
+                                    <?php if(!empty($settings['social_facebook'])): ?>
+                                    <a href="<?php echo htmlspecialchars($settings['social_facebook']); ?>" target="_blank" class="text-gray-400 hover:text-blue-600 transition text-2xl">
+                                        <i class="fab fa-facebook"></i>
+                                    </a>
+                                    <?php endif; ?>
+                                    
+                                    <?php if(!empty($settings['social_youtube'])): ?>
+                                    <a href="<?php echo htmlspecialchars($settings['social_youtube']); ?>" target="_blank" class="text-gray-400 hover:text-red-600 transition text-2xl">
+                                        <i class="fab fa-youtube"></i>
+                                    </a>
+                                    <?php endif; ?>
+                                </div>
+                            </div>
+                        <?php endif; ?>
+
                     <?php elseif(($col['type'] ?? 'text') === 'links' && is_array($col['content'] ?? null)): ?>
                         <ul class="space-y-2 text-gray-400">
                             <?php foreach(($col['content'] ?? []) as $link): ?>
