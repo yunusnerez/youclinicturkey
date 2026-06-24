@@ -1,1 +1,9 @@
 youclinic.zip
+.env
+.env.*
+*.log
+/tmp/
+uploads/tmp/
+api-key.txt
+google-key.json
+data/data.json.bak

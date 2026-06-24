@@ -9,340 +9,179 @@
     },
     "sections": [
         {
-            "id": "section_69a13e9cd5af2",
-            "type": "hero_split_form",
+            "id": "section_ethereal_hero",
+            "type": "hero_ethereal",
             "order": 0,
             "data": {
-                "title": "Personalized Neurological Support for Children with Autism",
-                "subtitle_highlight": "",
-                "description": "A calm, structured first step for families — Izmir, Turkey.",
-                "bullets": {
-                    "537": {
-                        "text": "Personalized neurological evaluation"
-                    },
-                    "787": {
-                        "text": "Multidisciplinary medical approach"
-                    },
-                    "562": {
-                        "text": "Supportive, non-one-size-fits-all programs"
-                    }
-                },
-                "primary_btn_text": "Request a Free Initial Consultation",
+                "title": "Perfect Smile,<br\/><span class=\"text-primary italic\">Your Sign.<\/span>",
+                "tag": "Esthetic Dental Practice",
+                "bg_text": "HOLLYWOOD",
                 "primary_btn_link": "#contact",
-                "secondary_btn_text": "WhatsApp - Talk to our Medical Team",
-                "secondary_btn_link": "https:\/\/wa.link\/t172uh"
+                "description": "It's not just a dental treatment, it's a work of art that redefines your self-confidence. Meet the perfect smile specially designed for you with our Hollywood Smile expertise.",
+                "primary_btn_text": "Book Appointment",
+                "secondary_btn_text": "Check Our Services",
+                "secondary_btn_link": "#services",
+                "bg_image": "uploads\/images\/img_6a33c5519757f.jpg",
+                "float_card_1_title": "24\/7 Servis",
+                "float_card_1_desc": "Her an hazırız",
+                "float_card_1_icon": "schedule",
+                "float_card_2_title": "Modern Tanı",
+                "float_card_2_desc": "Hızlı & Doğru",
+                "float_card_2_icon": "heart_check"
             }
         },
         {
-            "id": "section_6984f7482f09f",
-            "type": "trust_strip",
-            "order": 2,
+            "id": "section_ethereal_services",
+            "type": "services_ethereal",
+            "order": 1,
             "data": {
-                "title": "TRUST",
-                "items": {
-                    "484": {
-                        "icon": "fas fa-user-doctor",
-                        "text": "Doctor-Led Evaluation"
+                "title": "Premium Tedavi Hizmetleri",
+                "description": "Modern teknolojiyi estetik vizyonla birleştirerek, ağız ve diş sağlığınızda dünya standartlarında çözümler sunuyoruz.",
+                "items": [
+                    {
+                        "title": "Hollywood Smile",
+                        "icon": "star",
+                        "image": "",
+                        "link": "#",
+                        "description": "Yüz hatlarınıza özel, dijital gülüş tasarımıyla hayalinizdeki estetiğe kavuşun."
                     },
-                    "315": {
-                        "icon": "fas fa-house-medical",
-                        "text": "Certified Health Tourism Facilities"
+                    {
+                        "title": "Diş İmplantı",
+                        "icon": "dentistry",
+                        "image": "",
+                        "link": "#",
+                        "description": "Eksik dişlerinize kalıcı, sağlam ve doğal görünümlü modern çözümler."
                     },
-                    "96": {
-                        "icon": "fas fa-user-group",
-                        "text": "Multidisciplinary Medical Team"
-                    },
-                    "626": {
-                        "icon": "fas fa-location-arrow",
-                        "text": "Based in Izmir, Turkey"
+                    {
+                        "title": "Zirkonyum",
+                        "icon": "diamond",
+                        "image": "",
+                        "link": "#",
+                        "description": "Işık geçirgenliği yüksek, diş etiyle uyumlu ve estetik restorasyonlar."
                     }
-                }
+                ]
             }
         },
         {
-            "id": "section_6985ac9774fcd",
-            "type": "content",
-            "order": 3,
-            "data": {
-                "title": "WHO THIS IS FOR",
-                "content": "<p>Who Can Benefit from Our Supportive Programs?<\/p><p><br><\/p><p>- Children with autism spectrum conditions<\/p><p>- Children experiencing attention &amp; communication challenges<\/p><p>- Families seeking a personalized, medically supervised approach<\/p>",
-                "image": "uploads\/images\/img_6985afc90889f.webp",
-                "align": "left"
-            }
-        },
-        {
-            "id": "section_6985acfb67a8d",
-            "type": "cta",
-            "order": 4,
-            "data": {
-                "title": "",
-                "text": "Request a Free Initial Consultation",
-                "link": "#contact",
-                "style": "primary",
-                "align": "center",
-                "bg_color": "bg-gray-50"
-            }
-        },
-        {
-            "id": "section_6988f295b29f2",
-            "type": "content",
+            "id": "section_ethereal_team",
+            "type": "team_ethereal",
             "order": 5,
             "data": {
-                "title": "WHAT MAKES YOU CLINIC DIFFERENT",
-                "content": "<p>Why Families Choose You Clinic&nbsp;<\/p><p><br><\/p><p>- Personalized Treatment Plans<\/p><p>- Neurologis<\/p><p>- Led Evaluation<\/p><p>- Multidisciplinary Approach<\/p><p>- Ongoing Medical Supervision<\/p><p>- Competitive Prices Starting from £3,000<\/p>",
-                "image": "uploads\/images\/img_69a035a46a283.jpg",
-                "align": "right"
+                "title": "Uzman Ekibimizle Tanışın",
+                "description": "Uluslararası deneyime sahip, estetik ve cerrahi alanda uzmanlaşmış hekim kadromuz.",
+                "items": [
+                    {
+                        "image": "https:\/\/lh3.googleusercontent.com\/aida-public\/AB6AXuDw9e0CQR4h_LzgxYXA2zjwRAGd7szI_8GyX7owXNBG8VXy5Eb1mNRI4BRKh3bWGGSlZewfdRY7zK4nAJQVfssJx85tFIyJB3EcTlqAv7PfbxXRrvyl7IX-1PjnwCSbcm8YIa9_XkdQmq3dsOEy_YjNSyHKFDY9_Owj6N-7To-iZ0Q3T7oQoYbwlXH3xXgelqSLN2tsqE8d1bC2LHvK2bg5D8rTR71nF1kerNdVmikZSHSwKg69ZO55fPP7QakqrCZdHJXOaWq58Fxh",
+                        "tag": "KOZMETİK UZMANI",
+                        "name": "Dr. Selim Aras",
+                        "role": "Baş Hekim & Protez Uzmanı"
+                    },
+                    {
+                        "image": "https:\/\/lh3.googleusercontent.com\/aida-public\/AB6AXuDKhifNmixP73LwFWIoldfpSj4uSn-wTPtjgLu7R4S4ACh5rVatppSkzM0T_EUEIGW8ZlBSnUZrFj7khOqzbpvxwuYx0tnYrLLXtE5FM8xk2nWlzZ88mWasrLGmr5fom2NlRNXqxitWVH-K4p5CsNzN6dj3-m9DruOdblR50fswD2fWi9M2x6649VWUeJrOaGIOc018MtIUJoVdt4n_AZ4j0jJQNmaWROyPrlTdYSPAxHlFley5HdGANJDfJhf74XltIV_kpRv5uosM",
+                        "tag": "CERRAHİ UZMANI",
+                        "name": "Dr. Aylin Yılmaz",
+                        "role": "Ağız ve Çene Cerrahı"
+                    },
+                    {
+                        "image": "https:\/\/lh3.googleusercontent.com\/aida-public\/AB6AXuDE3piO_rDM3xPytExlf4Euly7wN49BjUUVid_ooWzWjf4YpnOG8leSlvwWFPhUszBeFsJhERXWYitSRlZmWC4PxC4a04EteKtHL87YDSrmdI4t-6syO6NA3yuV9xEAIIHrpY_MeHO_bOMU60dk8NTPOC7Qb9QbtyUbj7pNNjgiDysABbrhXIYgI2VUSGxyscqtH6MtRj7UM4xEQ055kpA6FE5En7Ug-J9oMTrO-Lb0m8TfLxHlZ43aJK5ZgtMqtcILwZaMUn-Ok9ks",
+                        "tag": "İMPLANTOLOJİ",
+                        "name": "Dr. Murat Demir",
+                        "role": "İmplantoloji ve Periodontoloji"
+                    }
+                ]
             }
         },
         {
-            "id": "section_6989d3ce98f6d",
-            "type": "specialists",
+            "id": "section_ethereal_statistics",
+            "type": "statistics_ethereal",
+            "order": 5.5,
+            "data": {
+                "items": [
+                    {
+                        "value": "20K+",
+                        "label": "Mutlu Hasta"
+                    },
+                    {
+                        "value": "15+",
+                        "label": "Uzmanlık Alanı"
+                    },
+                    {
+                        "value": "50+",
+                        "label": "Uzman Doktor"
+                    },
+                    {
+                        "value": "99%",
+                        "label": "Memnuniyet Oranı"
+                    }
+                ]
+            }
+        },
+        {
+            "id": "section_ethereal_testimonials",
+            "type": "testimonials_ethereal",
             "order": 6,
             "data": {
-                "title": "Our Medical Team",
-                "content": "",
-                "items": {
-                    "852": {
-                        "image": "uploads\/images\/img_69a035b1a5fde.png",
-                        "name": "M.Anıl Gürkan",
-                        "role": "Specialist Neurologist"
-                    },
-                    "276": {
-                        "image": "uploads\/images\/img_69a035b5b29e5.png",
-                        "name": "Başak Karaşahin İnevi",
-                        "role": "Anesthesiologist"
+                "items": [
+                    {
+                        "text": "Aura Dental hayatımı değiştirdi. Hollywood Smile tedavisiyle sadece gülüşüm değil, tüm enerjim yenilendi. Gerçekten profesyonel ve lüks bir deneyimdi.",
+                        "image": "https:\/\/lh3.googleusercontent.com\/aida-public\/AB6AXuCgU3rjwe-I6eIQ69shl3Ti9qL2ni_DB_2QHsO4_PLDsZcl0FHvvIgY1iM53HQ9HoT4quj0gx4f_Ni41LZf4a4T_nPFTvdA-JhgDslSYhyS6bTKbMePUMY5OltM3meQsXmbkHhOP_AWkGYBjUh9LODdzojHqHW0uMaWfgZjTHVzTXkQcAZGLKfV_XkGmpDfS8Zr5nLvrz51g3sOl1ZXV8Y0lP7hw34pJ1Nzuqr3rXEM7NkxJ7LSpwizYJo9ZbiugJVKglZNPU2_IzDc",
+                        "name": "Elif S. Kara",
+                        "role": "Moda Tasarımcısı"
                     }
-                }
+                ]
             }
         },
         {
-            "id": "section_6988fb37c3ddc",
-            "type": "certificates",
+            "id": "section_ethereal_cta",
+            "type": "cta_ethereal",
             "order": 7,
             "data": {
-                "title": "CERTIFICATIONS",
-                "items": {
-                    "552": {
-                        "image": "uploads\/images\/img_6988fc86b8911.png"
-                    },
-                    "99": {
-                        "image": "uploads\/images\/img_6988fc86dc3b9.png"
-                    },
-                    "74": {
-                        "image": "uploads\/images\/img_6988fc86e07cc.png"
-                    },
-                    "423": {
-                        "image": "uploads\/images\/img_6988fc86e4c6a.png"
-                    }
-                }
-            }
-        },
-        {
-            "id": "section_6985ae8e68bd3",
-            "type": "process",
-            "order": 9,
-            "data": {
-                "title": "HOW THE PROCESS WORKS",
-                "items": {
-                    "481": {
-                        "title": "Free initial consultation",
-                        "text": ""
-                    },
-                    "169": {
-                        "title": "Medical evaluation & neurological assessment",
-                        "text": ""
-                    },
-                    "844": {
-                        "title": "Personalized supportive program",
-                        "text": ""
-                    },
-                    "196": {
-                        "title": "Follow-up & aftercare support",
-                        "text": ""
-                    }
-                },
-                "cta_text": "Request a Free Initial Consultation",
-                "cta_link": "#contact"
-            }
-        },
-        {
-            "id": "section_6989dda275a1a",
-            "type": "video",
-            "order": 10,
-            "data": {
-                "title": "Video Gallery",
-                "content": "",
-                "align": "center",
-                "video_align": "center",
-                "layout": "slider",
-                "items": {
-                    "168": {
-                        "thumbnail": "https:\/\/www.instagram.com\/p\/DUDMDJGCJHc\/",
-                        "caption": ""
-                    },
-                    "913": {
-                        "thumbnail": "https:\/\/www.instagram.com\/p\/DSHVJitCANL\/",
-                        "caption": ""
-                    },
-                    "373": {
-                        "thumbnail": "https:\/\/www.instagram.com\/p\/DQ4D1gcCKVN\/",
-                        "caption": ""
-                    },
-                    "381": {
-                        "thumbnail": "https:\/\/www.instagram.com\/p\/DN7w53LiCCi\/",
-                        "caption": ""
-                    },
-                    "828": {
-                        "thumbnail": "https:\/\/www.instagram.com\/p\/DN0nLUE0MTQ\/",
-                        "caption": ""
-                    },
-                    "442": {
-                        "thumbnail": "https:\/\/www.instagram.com\/p\/DNXeRBgooIi\/",
-                        "caption": ""
-                    }
-                }
-            }
-        },
-        {
-            "id": "section_6985aeccb74a0",
-            "type": "testimonials",
-            "order": 11,
-            "data": {
-                "title": "Real Families. Real Experiences.",
-                "items": {
-                    "903": {
-                        "name": "Isabel from Romania",
-                        "role": "Mother",
-                        "stars": "0",
-                        "text": "I'm extremely satisfied with the entire experience I've had so far."
-                    },
-                    "573": {
-                        "name": "Faye from UK",
-                        "role": "Mother",
-                        "stars": "0",
-                        "text": "We've seen amazing results so far and we're not even got home yet. It's a great start and we're looking forward to seeing more."
-                    },
-                    "388": {
-                        "name": "Matthew from Australia",
-                        "role": "Father",
-                        "stars": "0",
-                        "text": "After the first few days we've seen good results in eye contact, pronounce and imitation skills. We're happy that we made a good foundation to build upon it."
-                    },
-                    "14": {
-                        "name": "Salwa from UK",
-                        "role": "Mother",
-                        "stars": "0",
-                        "text": "I'm so happy to find this clinic. Everything was amazing, they were so professional. We've seen some improvements in a week and we're so grateful."
-                    },
-                    "505": {
-                        "name": "Lana from UK",
-                        "role": "Mother",
-                        "stars": "0",
-                        "text": "It was great to see a professional look. We liked the environment. You can trust them, they were so helpful with all the questions. It's worth giving a try. "
-                    },
-                    "297": {
-                        "name": "Anisha from UK",
-                        "role": "Mother",
-                        "stars": "0",
-                        "text": "Everyone was kind and helpful. The whole experience is good. The treatment met the expectations. It was absolutely brilliant. You're in good hands."
-                    }
-                }
-            }
-        },
-        {
-            "id": "section_6985af2bae6fb",
-            "type": "vip_checklist",
-            "order": 12,
-            "data": {
-                "title": "VIP Medical Travel Support",
-                "content": "VIP Medical Travel Support",
-                "items": {
-                    "250": {
-                        "text": "Airport–hotel–clinic transfers"
-                    },
-                    "181": {
-                        "text": "4-star accommodation"
-                    },
-                    "986": {
-                        "text": "Dedicated host"
-                    },
-                    "393": {
-                        "text": "Personalized scheduling"
-                    },
-                    "812": {
-                        "text": "Free aftercare guidance"
-                    }
-                },
-                "cta_text": "Request a Free Initial Consultation",
-                "cta_link": "#contact"
-            }
-        },
-        {
-            "id": "section_6984f2e86bbdb",
-            "type": "faq",
-            "order": 13,
-            "data": {
-                "title": "FAQ",
-                "items": {
-                    "803": {
-                        "question": "Is this treatment safe?",
-                        "answer": "Our treatment is designed to be safe, utilizing a risk-free technique. We adhere to strict safety protocols and have a proven track record of successful procedures without significant side effects. Additionally, Turkey's healthcare system provides extra stringent oversight for treatments that could have potential side effects. The well-being of your loved one is our top priority, and we are dedicated to providing the safest possible care."
-                    },
-                    "935": {
-                        "question": "How long will the therapy last?",
-                        "answer": "Our Autism treatment typically lasts for 8 days. However, we offer flexible packages that can be tailored to fit your specific requests and needs, ensuring a personalized approach."
-                    },
-                    "253": {
-                        "question": "Is once enough?",
-                        "answer": "Yes, one visit can be sufficient for this treatment, though you are welcome to schedule more visits if you think additional sessions might help."
-                    },
-                    "225": {
-                        "question": "Are there any proven benefits for individuals with autism using this therapy?",
-                        "answer": "Yes, there are proven benefits for individuals with Autism using this therapy. Clinical studies and real-world experiences have demonstrated significant improvements in communication, social interactions, and behavior. Both research evidence and patient feedback reveal positive outcomes, showing that this therapy can lead to meaningful enhancements in various aspects of life for individuals with Autism."
-                    },
-                    "682": {
-                        "question": "How long does it take to see results from this therapy?",
-                        "answer": "The time it takes to see results from this therapy can vary depending on the individual and their environment after the treatment. Typically, you might start to notice improvements within 1 to 6 months. The exact timing can be influenced by the patient’s unique response to the therapy and the conditions they experience post-treatment."
-                    },
-                    "750": {
-                        "question": "How do patients typically respond to this therapy compared to traditional treatments for autism?",
-                        "answer": "Patients typically show very positive responses to this therapy compared to traditional treatments for Autism. Many individuals experience significant improvements in communication, social skills, and overall behavior. This therapy often leads to meaningful progress and can complement or enhance the benefits of conventional treatments. The additional improvements and positive outcomes observed with this therapy offer a valuable supplement to standard therapies and help advance overall therapeutic goals."
-                    }
-                }
-            }
-        },
-        {
-            "id": "section_6984f8ae80737",
-            "type": "founder",
-            "order": 14,
-            "data": {
-                "title": "Founder",
-                "quote": "Every child’s journey is unique. Our mission is to provide medically supervised,\r\npersonalized support in a safe and compassionate environment.",
-                "name": "Hakan Şen",
-                "role": "Founder",
-                "image": "uploads\/images\/img_6985b9a9cf8af.jpeg"
-            }
-        },
-        {
-            "id": "contact_1",
-            "type": "contact",
-            "order": 15,
-            "data": {
-                "title": "Contact Us",
-                "form_email": "info@youstemcell.com",
-                "description": "Take the First Step Toward Personalized Support"
+                "title": "Yeni Gülüşünüz İçin<br\/>İlk Adımı Atın",
+                "description": "Uzman hekimlerimizle ücretsiz ön muayene için hemen randevunuzu oluşturun.",
+                "btn_text": "HEMEN RANDEVU AL",
+                "btn_link": "#contact",
+                "phone": "+90 212 000 00 00",
+                "tag": "Yeni Hizmetimiz",
+                "image": "https:\/\/lh3.googleusercontent.com\/aida-public\/AB6AXuCC6y_ObgD2ZvEli0YT9DJ0PVKIL3FBZVoYRVPruuuJtdy-6FMi15KtrXQsVQxT3fNehCVGtOkOlOGf1olohHOQxLmPBj1poBkvRWqfriABXhv8mqwyFZ9M0bClTS37arRDtyfzhvQCM8ctMvi8D0Q20wIu14z-hD08t5MBWGnZys-lYCeJscJmriZNxnFjs77M1_9C1-hnW_e103fzoTP2MpTohxQh_iITOXsDiJqLt9Rhlwg3_xf-SnNI--po3ls0wnBwUwWG9hwo"
             }
         }
     ],
     "settings": {
-        "title": "You Clinic",
-        "logo_type": "image",
-        "logo_text": "",
+        "title": "YouDental | Hollywood Smile",
+        "logo_type": "text",
+        "logo_text": "YOU DENTAL",
         "logo_image": "uploads\/images\/logo_6984f54a5d46e.png",
         "whatsapp": "905324867703",
-        "primary_color": "#004de6",
-        "secondary_color": "#117b83",
-        "header_links": [],
+        "primary_color": "#575e72",
+        "secondary_color": "#5d5d67",
+        "header_links": [
+            {
+                "text": "Hizmetlerimiz",
+                "url": "#section_ethereal_services"
+            },
+            {
+                "text": "Tedavilerimiz",
+                "url": "\/page.php?id=tedavilerimiz",
+                "sub_links": [
+                    {
+                        "text": "Nöroloji",
+                        "url": "\/page.php?id=noroloji"
+                    },
+                    {
+                        "text": "Onkoloji",
+                        "url": "\/page.php?id=onkoloji"
+                    },
+                    {
+                        "text": "Kardiyoloji",
+                        "url": "\/page.php?id=kardiyoloji"
+                    }
+                ]
+            },
+            {
+                "text": "Ekibimiz",
+                "url": "#section_ethereal_team"
+            }
+        ],
         "footer": {
             "columns": {
                 "col_1770324629617": {
@@ -390,7 +229,17 @@
         "thank_you_message": "Your message has been received. We will be in touch with you shortly.",
         "social_instagram": "https:\/\/www.instagram.com\/youclinictr",
         "social_facebook": "https:\/\/www.facebook.com\/p\/You-Clinic-Turkey-61565153551079\/",
-        "social_youtube": ""
+        "social_youtube": "",
+        "xai_api_key": "",
+        "gemini_api_key": "",
+        "smile_ai_provider": "xai",
+        "gemini_model": "gemini-1.5-pro",
+        "vertex_imagen_edit_model": "imagen-3.0-capability-001",
+        "vertex_imagen_gen_model": "imagen-4.0-generate-001",
+        "bg_color": "#f8f9ff",
+        "bg_light_color": "#eff4ff",
+        "text_color": "",
+        "text_muted_color": ""
     },
     "pages": {
         "about-us": {
@@ -493,6 +342,463 @@
                         "title": "",
                         "content": "<p><strong>1. Data Controller<\/strong><\/p><p>As You Clinic, in accordance with the Turkish Personal Data Protection Law No. 6698 (“KVKK”), your personal data may be processed within the scope described below in our capacity as the data controller.<\/p><p><br><\/p><p><strong>2. Purposes of Processing Personal Data<\/strong><\/p><p>Your collected personal data is processed for the following purposes:<\/p><p><br><\/p><p>Managing healthcare-related information and content services,<\/p><p><br><\/p><p>Improving and developing the services provided,<\/p><p><br><\/p><p>Ensuring user and platform security,<\/p><p><br><\/p><p>Fulfilling legal obligations,<\/p><p><br><\/p><p>Carrying out communication activities.<\/p><p><br><\/p><p><strong>3. Transfer of Personal Data<\/strong><\/p><p>Your personal data may be transferred, in line with the purposes stated above and in accordance with Articles 8 and 9 of the KVKK, to our business partners, suppliers, legally authorized public institutions, and private persons, to the extent necessary.<\/p><p><br><\/p><p><strong>4. Method and Legal Basis for Collecting Personal Data<\/strong><\/p><p>Your personal data is collected electronically through our website, digital platforms, and other communication channels. Such data is processed based on the legal grounds of performance of a contract, compliance with legal obligations, and the legitimate interests of the data controller.<\/p><p><br><\/p><p><strong>5. Your Rights Under KVKK<\/strong><\/p><p>Pursuant to Article 11 of the KVKK, you have the right to apply to us to:<\/p><p><br><\/p><p>Learn whether your personal data is processed,<\/p><p><br><\/p><p>Request information if your personal data has been processed,<\/p><p><br><\/p><p>Learn the purpose of processing and whether it is used in accordance with that purpose,<\/p><p><br><\/p><p>Know the third parties to whom personal data is transferred domestically or abroad,<\/p><p><br><\/p><p>Request correction of personal data if it is incomplete or inaccurately processed.<\/p>",
                         "align": "left"
+                    }
+                }
+            ]
+        },
+        "noroloji": {
+            "title": "Nöroloji",
+            "sections": [
+                {
+                    "id": "section_noroloji_hero",
+                    "type": "treatment_hero_ethereal",
+                    "order": 0,
+                    "data": {
+                        "tag": "UZMANLIK ALANI",
+                        "icon": "neurology",
+                        "title": "Nöroloji",
+                        "description": "Beyin, omurilik, çevre sinir sistemi ve kas hastalıklarının tanı ve tedavisine odaklanan tıbbi bir disiplindir. MEDLAB Nöroloji kliniğinde, sinir sisteminizin karmaşıklığını anlayan, en güncel teknolojilerle desteklenmiş şefkatli bir bakım sunuyoruz.",
+                        "primary_btn_text": "Hemen Başvurun",
+                        "primary_btn_link": "#contact",
+                        "secondary_btn_text": "Daha Fazla Bilgi",
+                        "secondary_btn_link": "#",
+                        "bg_image": "https:\/\/lh3.googleusercontent.com\/aida-public\/AB6AXuC69I44_l8XMXqearNIV6VGVLnipapfzMEnkJinsYygBdVdlGz3N9B8bYmVsVSFa5W6kFrM49TS4pRDChr-8qEhUc81xT3_X02_kn4zSi1X6giRje0lzcVsGYy3y2C-rs12224WN0qbIzY1G2_RZ0yHC2Kg_NTzTkGeCapb0WV3O10B4hHu8ckSHtpeZFHkhCtdeD27UGZ36rdULjqPu2Gy_Ef9NKqJpHW7aY3NfdHUyEoH7UmGvs_Q4Y8WuhML79VLgxEMiOtAclEv"
+                    }
+                },
+                {
+                    "id": "section_noroloji_bento",
+                    "type": "treatment_bento_ethereal",
+                    "order": 1,
+                    "data": {
+                        "cards": [
+                            {
+                                "title": "Beyin ve Sinir Sistemi Sağlığı",
+                                "description": "Yaşam kalitenizi etkileyen baş ağrısı, baş dönmesi, epilepsi ve hareket bozuklukları gibi durumlarda kişiye özel tedavi protokolleri geliştiriyoruz.",
+                                "icon": "psychology",
+                                "col_span": 2,
+                                "sub_style": "sub_cards",
+                                "items": [
+                                    {
+                                        "title": "Migren & Baş Ağrısı",
+                                        "desc": "Modern botoks ve ilaç tedavileri."
+                                    },
+                                    {
+                                        "title": "Epilepsi Takibi",
+                                        "desc": "Dirençli vakalar için özel takip."
+                                    }
+                                ]
+                            },
+                            {
+                                "title": "EEG\/EMG Tetkikleri",
+                                "description": "Sinir ve kas iletimlerini en hassas cihazlarla ölçerek, kesin tanıya giden yolda en güvenilir verileri sağlıyoruz.",
+                                "icon": "monitoring",
+                                "col_span": 1,
+                                "sub_style": "checklist",
+                                "items": [
+                                    {
+                                        "title": "Dijital EEG Monitörizasyonu"
+                                    },
+                                    {
+                                        "title": "İğne ve Yüzeyel EMG"
+                                    }
+                                ]
+                            },
+                            {
+                                "title": "Hafıza Bozuklukları ve Demans",
+                                "description": "Alzheimer ve diğer demans türlerinde erken tanı, hastalığın seyrini yavaşlatmada kritik rol oynar. Kapsamlı nöropsikolojik testler ve ileri görüntüleme teknikleriyle hastalarımızın yanındayız.",
+                                "col_span": 3,
+                                "sub_style": "image_split",
+                                "image": "https:\/\/lh3.googleusercontent.com\/aida-public\/AB6AXuCrQykRrCVaGA6Nd2NMERqTLkbKsqSsQtszh7iVKsjiD0jLAyxjknIUstAZaf2Qo11RGmYUqMHxFCrfQcPGvTbFqiRp9cwgAkfrCdxLugWrqhAiVLmIpBvPrBRa1Bxhvuxtv0bWNT1d1eLuApDbltt41hkZMxc5uxW1kvgCRilFZU8cJIQH9Diz3scHfvst1IzPpMFtG1za3vrtpNgEDipatkUp00ZkmsvhFxSVAwJh0E1LGSL6j0QFX-ISlM_8Z2gkpdnlx1M8HADt",
+                                "btn_text": "Detaylı Bilgi",
+                                "btn_link": "#"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "id": "section_noroloji_doctors",
+                    "type": "treatment_doctors_ethereal",
+                    "order": 2,
+                    "data": {
+                        "title": "Alanında Uzman Nörologlarımız",
+                        "description": "MEDLAB güvencesiyle en iyi hekimlerden görüş alın.",
+                        "layout_style": "circle",
+                        "items": [
+                            {
+                                "name": "Prof. Dr. Elif Yılmaz",
+                                "role": "Nöroloji Uzmanı",
+                                "image": "https:\/\/lh3.googleusercontent.com\/aida-public\/AB6AXuCrO42fvLswBzG_uEwPXLwSlgx3ffmo_PvZ7HU-oKg-q9EFykJbn2OmDyIFOHFjkevbimo-fJrGFFUzcukZz4nwNHPgBaqtwRu4UVA5xe-iScxAy-AMYBy7r-C6DY_7x8FoCWB4yNrFJgXPtmQ9qn_W-3FRG_ajW84R8kZUerJciIQXBKGAwf9f8k2vAkJ4k2LeHT14J2dnZAam0XggQa6-2VvkyTAJPUbUb2uCbQFeklsZG1Kz1iphIjRH8S0yh5i0y33O954loPCD",
+                                "chips": "Epilepsi, EEG"
+                            },
+                            {
+                                "name": "Doç. Dr. Selim Aksoy",
+                                "role": "Nöroloji Uzmanı",
+                                "image": "https:\/\/lh3.googleusercontent.com\/aida-public\/AB6AXuCrgv4Ti4NPbURo8p39wOnxiaiSQy9cLTyUsIO5rAs566n_UwZy8LBmPQPh2IAQ6CcM4DPvebqVvumn0lh19iex0lJINbGzpJL_vrUbamcSMAvZAf4AgWRr6hxIEMCZI177VvlJ2XNoiCOZ6WVl86J4bBSQYEE0rGaPb2nBx9rfTt3YVnVRAJ5HXqVeMxd6iNWbGXwE071SStwLWENQLuP_6Bq6dXe-5noiv7Z_tSbyAPXKQEzZcKz2nSP3FeihEyqdL7ZLhtrJVD4Z",
+                                "chips": "Demans, Hareket Boz."
+                            },
+                            {
+                                "name": "Uzm. Dr. Melis Kaya",
+                                "role": "Nöroloji Uzmanı",
+                                "image": "https:\/\/lh3.googleusercontent.com\/aida-public\/AB6AXuByviLzsEop6b0B199a9O5AUCdBLq1cbL6jElFa2ksM4rs8TxiO1ilmYm8EugMwaStuROhQkVve5k-nlj7s3JizNHPxbjNeDMCjnE4ueUrL-mZbo4lxVnOmJCw0JjQkvPTnJqVzntJPtuxMZaJx8nw4ULO8M9uyzI-nFoSbhT-Nf6duC2VQ1yAmWF8z-qY4PCtXW1-49STnS8KVdkYAg5m7_kqbDVYykSiBwUkuFWs9ab3mFWAEJoQ5i_kKkiQnaYi5R-jsmWNJULlb",
+                                "chips": "Uyku Boz., Migren"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "id": "section_noroloji_cta",
+                    "type": "treatment_cta_ethereal",
+                    "order": 3,
+                    "data": {
+                        "title": "Sağlığınız İçin Bir Adım Atın",
+                        "description": "Nörolojik şikayetlerinizi ertelemeyin. Uzman kadromuz ve modern teknolojimizle size en iyi bakımı sunmak için buradayız.",
+                        "primary_btn_text": "Online Randevu Al",
+                        "primary_btn_link": "#contact",
+                        "secondary_btn_text": "Bizi Arayın: 444 0 MED",
+                        "secondary_btn_link": "tel:4440633"
+                    }
+                }
+            ]
+        },
+        "onkoloji": {
+            "title": "Onkoloji",
+            "sections": [
+                {
+                    "id": "section_onkoloji_hero",
+                    "type": "treatment_hero_ethereal",
+                    "order": 0,
+                    "data": {
+                        "tag": "UZMANLIK ALANI",
+                        "icon": "star",
+                        "title": "Onkoloji",
+                        "description": "MEDLAB Onkoloji Merkezi, kanser tedavisinde bilimsel mükemmelliği şefkatli bir yaklaşımla birleştiriyor. Kişiselleştirilmiş tedavi planlarımız ve modern teknolojilerimizle, bu yolculukta her adımda yanınızdayız.",
+                        "primary_btn_text": "Randevu Al",
+                        "primary_btn_link": "#contact",
+                        "secondary_btn_text": "Detaylı Bilgi",
+                        "secondary_btn_link": "#",
+                        "bg_image": "https:\/\/lh3.googleusercontent.com\/aida-public\/AB6AXuD5KFHh98t1fjU82kNDLZMLrDFm56iohCBL02UZEfL1PyPx5CiRIRseEVQnQBBBkZb-k3RQFk7G_vqEE1GI6LaSWVRm14JYvFkgilZ673kRII1oeLQxaRQ7FqjUonyXN8oDeTYkddVr5kv0hYeFPfKsyMbhJMxdOg_anMnb8GV-FKLa6Pcyyz4GCYiW-3ULC2XcZ3GAjEPs4297mhCQYwnEmT1bLaFcAGm_If5_ge9jnGwxPOoC_AI0xBMC_judaq7w44FDbtZaU7zl",
+                        "badge_title": "Başarı Oranı",
+                        "badge_value": "%94",
+                        "badge_desc": "erken teşhis ve multidisipliner tedavi protokolleri ile."
+                    }
+                },
+                {
+                    "id": "section_onkoloji_bento",
+                    "type": "treatment_bento_ethereal",
+                    "order": 1,
+                    "data": {
+                        "cards": [
+                            {
+                                "title": "Multidisipliner Yaklaşım",
+                                "description": "Her hasta vakası; cerrahi onkologlar, tıbbi onkologlar, radyasyon onkologları ve ilgili tüm branş uzmanlarının katıldığı ortak konseyde değerlendirilir. Size en uygun yol haritası kolektif bir zeka ile belirlenir.",
+                                "icon": "groups",
+                                "col_span": 2,
+                                "sub_style": "chips",
+                                "items": [
+                                    {
+                                        "title": "Tümör Konseyi"
+                                    },
+                                    {
+                                        "title": "Kişiselleştirilmiş Bakım"
+                                    },
+                                    {
+                                        "title": "Genetik Analiz"
+                                    }
+                                ]
+                            },
+                            {
+                                "title": "Kemoterapi Ünitesi",
+                                "description": "Huzurlu ve konforlu bir ortamda, en son protokollerle uygulanan kemoterapi hizmetimiz. Yan etkileri minimize eden destek sistemleri ve uzman hemşire kadromuz ile güvenli tedavi.",
+                                "icon": "medication",
+                                "col_span": 1,
+                                "sub_style": "checklist",
+                                "items": [
+                                    {
+                                        "title": "Modern İnfüzyon Sistemleri"
+                                    },
+                                    {
+                                        "title": "Hassas Doz Ayarı"
+                                    }
+                                ]
+                            },
+                            {
+                                "title": "Destek Tedaviler",
+                                "description": "Sadece fiziksel değil, ruhsal ve beslenme odaklı bir iyileşme süreci hedefliyoruz.",
+                                "icon": "self_care",
+                                "col_span": 3,
+                                "sub_style": "sub_cards",
+                                "items": [
+                                    {
+                                        "title": "Onko-Diyet",
+                                        "desc": "Tedavi sürecinde bağışıklığı güçlendiren özel beslenme programları."
+                                    },
+                                    {
+                                        "title": "Psiko-Onkoloji",
+                                        "desc": "Hasta ve yakınları için uzman klinik psikolog desteği."
+                                    },
+                                    {
+                                        "title": "Ağrı Yönetimi",
+                                        "desc": "Konforu maksimize eden modern palyatif bakım yöntemleri."
+                                    },
+                                    {
+                                        "title": "Fiziksel Rehabilitasyon",
+                                        "desc": "Hareket kabiliyetini koruyan nazik egzersiz terapileri."
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                },
+                {
+                    "id": "section_onkoloji_doctors",
+                    "type": "treatment_doctors_ethereal",
+                    "order": 2,
+                    "data": {
+                        "title": "Uzman Kadromuz",
+                        "description": "Alanında dünya çapında deneyime sahip onkoloji profesörlerimiz.",
+                        "layout_style": "circle",
+                        "items": [
+                            {
+                                "name": "Prof. Dr. Ahmet Yılmaz",
+                                "role": "Tıbbi Onkoloji Bölüm Başkanı",
+                                "image": "https:\/\/lh3.googleusercontent.com\/aida-public\/AB6AXuAy9VlFQI8Ud-8ZFy7wuyge5GggMRFqwq0o3419b-7P9Dn2ASx5TaKO8A2MTxYAwog7coSyt4TrJL116_2mBASRfT7G1rVeuoKlKd0BuRmgdjCWOHzaFVDBAY9gVlP-JbHFlSb-4SR1ps5V-LnZNmWx7oxEnVSPBu84JJ22jz24rKRNyetnyJi0eZ_mJrS2ybHGaG5WJqVDkAXhOBwYVaqIUVGOQ7vTpg4qOhDm_nJB0WIufK_pDjWpT_mjMeS3ndN6saN42TcOQdF-",
+                                "chips": "Tıbbi Onkoloji"
+                            },
+                            {
+                                "name": "Doç. Dr. Elif Demir",
+                                "role": "Radyasyon Onkolojisi",
+                                "image": "https:\/\/lh3.googleusercontent.com\/aida-public\/AB6AXuAHJSh8HLtzOmlRnjTqCMQzFA82S1N2rnONFZgNIjdAvRZ_TYL5uKtWwgiGaQnw_ZoYFio2Vn1WoKsXLK6kwEtUlmiAfbvNiXRVcJhFGebiMl_DT6pwxblW3Av9eOzgsiGfyZ_JsVgQCoVihP1TkvJM7zk0Aytuk5638hnEAPmeTw-sK2UncjoF9U74c7BMe5QjwKHwvf-hjqZ7wekTJjZqqb3RUiKBM-gvAwbrEji3g4Ldl5CgcHGSCB2AfsfdTk1rMjUg4q8f-9Ec",
+                                "chips": "Radyasyon Onk."
+                            },
+                            {
+                                "name": "Prof. Dr. Selim Akın",
+                                "role": "Onkolojik Cerrahi",
+                                "image": "https:\/\/lh3.googleusercontent.com\/aida-public\/AB6AXuB7CYYlifLqftziKUEIfqD-qLp7F-dxEoeO4Pk7WpSchRltv2gIOsvJA3BrdEHcgyujrlQUFTltdxFHR3c3rY-uc_4sNiZYCaiwC_Kep50ZDB6Fa_EaRKkliRX8l1oK0uemyJq8Y4_JwX-3d9NQbBziiUC_GcgJJAGBKE3XDN-LeYEJV0vYqm-5Q66ED8_6l3iA-hen3nJqw4utBRcpIw4aNH0kyrSxSTPorBlMgcUKWCTF_uH7nQoVoqEsyK7B-rBEQOaoGdwLLxNl",
+                                "chips": "Onkolojik Cerrahi"
+                            },
+                            {
+                                "name": "Uzm. Dr. Canan Kaya",
+                                "role": "Tıbbi Onkoloji",
+                                "image": "https:\/\/lh3.googleusercontent.com\/aida-public\/AB6AXuAuz2DlIopFC8FBWLV1wNoC10aEoARd22mkjbLZUo7xdkBcOj0C16uM0OsS4fRGR1rAib1_jMRBKmoqYd8FdTJOdRqT7frG6Utdn1o4e-NVgQyIRzqK0LcoJsXnLMcJJN_M5Kgpxk7M_42KWbC_QwhO3-YApq4tslBHLItFI3fbKJRBdIWQL7yd3E-CAaxtQo51DLrGyO9wqiMaTk0SNyIaDRxg_u-AcybyZ73NATuMPSm8-yziQMy588H1NFBo2KfS3NBbLfiI-YLp",
+                                "chips": "Tıbbi Onkoloji"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "id": "section_onkoloji_cta",
+                    "type": "treatment_cta_ethereal",
+                    "order": 3,
+                    "data": {
+                        "title": "Sağlığınız İçin İlk Adımı Atın",
+                        "description": "Sorularınız için bizimle iletişime geçebilir veya online randevu sistemimiz üzerinden uzmanlarımızdan randevu alabilirsiniz.",
+                        "primary_btn_text": "Randevu Al (Online)",
+                        "primary_btn_link": "#contact",
+                        "secondary_btn_text": "444 0 MED",
+                        "secondary_btn_link": "tel:4440633"
+                    }
+                }
+            ]
+        },
+        "kardiyoloji": {
+            "title": "Kardiyoloji",
+            "sections": [
+                {
+                    "id": "section_kardiyoloji_hero",
+                    "type": "treatment_hero_ethereal",
+                    "order": 0,
+                    "data": {
+                        "tag": "UZMANLIK ALANI",
+                        "icon": "favorite",
+                        "title": "Kardiyoloji",
+                        "description": "Kalp sağlığınız, hayat kalitenizin merkezindedir. MEDLAB bünyesindeki Kardiyoloji birimi, en son teknolojik imkanlar ve multidisipliner yaklaşımla, kalbinizin her atışına profesyonel bir hassasiyetle yaklaşıyor.",
+                        "primary_btn_text": "Randevu Al",
+                        "primary_btn_link": "#contact",
+                        "secondary_btn_text": "Hizmetlerimiz",
+                        "secondary_btn_link": "#",
+                        "bg_image": "https:\/\/lh3.googleusercontent.com\/aida-public\/AB6AXuAigjtAfyp6NNSLacGHdZ0NqA-WYYTJYKYLEU37oA4YXjTMm-MzxPRH217MesddH8k4DIEpfeIx-IzEoKSVcENth2RW8mvgz6a9u2kfejLh-NOXMpwRsd17iWJuExh_KOOSY1rsXYXJbR9YxTI5pmccksxpaIZC7ha45gSiBWnHmhfXLW45i-f9ZIl-50ci4OWyxe-XT8bYGpR8azQKjnpd6ZAbpDeGsaZL9uLE3q-nVlcZwE-3-1qFeaJlOU668C1GJun4GEwwvZEV",
+                        "badge_title": "GÜVENİLİR TEKNOLOJİ",
+                        "badge_icon": "verified",
+                        "badge_desc": "2024 standartlarında en gelişmiş teşhis ve tedavi cihazları."
+                    }
+                },
+                {
+                    "id": "section_kardiyoloji_grid",
+                    "type": "treatment_grid_ethereal",
+                    "order": 1,
+                    "data": {
+                        "title": "Tedavi Yöntemleri",
+                        "items": [
+                            {
+                                "title": "EKG",
+                                "desc": "Kalbin elektriksel aktivitesinin detaylı analizi ile ritim bozukluklarının anlık tespiti.",
+                                "icon": "ecg"
+                            },
+                            {
+                                "title": "Eko",
+                                "desc": "Kalp kapakçıklarının ve kas yapısının ultrason dalgalarıyla yüksek çözünürlüklü incelenmesi.",
+                                "icon": "monitoring"
+                            },
+                            {
+                                "title": "Anjiyo",
+                                "desc": "Damar tıkanıklıklarının tespiti ve girişimsel yöntemlerle kalp sağlığının korunması.",
+                                "icon": "monitoring"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "id": "section_kardiyoloji_split",
+                    "type": "treatment_split_ethereal",
+                    "order": 2,
+                    "data": {
+                        "left_title": "Neden MEDLAB?",
+                        "left_items": [
+                            {
+                                "title": "Yüksek Çözünürlüklü Görüntüleme",
+                                "desc": "Hastalıkların en erken evrede tespiti için yapay zeka destekli görüntüleme."
+                            },
+                            {
+                                "title": "Kişiselleştirilmiş Bakım",
+                                "desc": "Her hasta için genetik ve yaşam tarzı faktörleri gözetilen özel tedavi planı."
+                            },
+                            {
+                                "title": "24\/7 Acil Müdahale",
+                                "desc": "Kritik anlarda uzman ekibimizle her zaman hazırız."
+                            }
+                        ],
+                        "right_items": [
+                            {
+                                "title": "Kalp Yetersizliği Takibi",
+                                "desc": "Kronik hastalar için düzenli ve dijital izleme sistemleri.",
+                                "icon": "heart_plus"
+                            },
+                            {
+                                "title": "Hipertansiyon Kliniği",
+                                "desc": "Tansiyon yönetimi ve komplikasyonların önlenmesi.",
+                                "icon": "pulse_alert"
+                            },
+                            {
+                                "title": "Ritim Bozuklukları",
+                                "desc": "Aritmi tespiti ve kişiye özel ilaç\/ablasyon tedavileri.",
+                                "icon": "monitor_heart"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "id": "section_kardiyoloji_doctors",
+                    "type": "treatment_doctors_ethereal",
+                    "order": 3,
+                    "data": {
+                        "title": "Uzman Kadromuz",
+                        "description": "Alanında deneyimli kardiyoloji uzmanlarımız.",
+                        "layout_style": "rectangle",
+                        "items": [
+                            {
+                                "name": "Dr. Ahmet Yılmaz",
+                                "role": "Girişimsel Kardiyoloji",
+                                "tag": "Profesör",
+                                "image": "https:\/\/lh3.googleusercontent.com\/aida-public\/AB6AXuCnjhXhkhQ3t2J5-A49qOCaw3G7TsF982nPc9fCvCrEz9QJPmh7PuR6mtMHXpaz1NrAfD4P4Op8-s4iOGRDQ-OXd7EMsUHYWgzw5nREOQBZI4prugbmyIKpVsRxGFEt2dNRs5MfrEQsTrWVJjKwnmZSqRLXh46m0Hi1j6wWFGPCs9T-5K0adX9i8XyLaAnA9p1O2uJLfJ5jNLycXw6ybB78ESfQmOiRvUCGD2rAdhcspu-00FhXiIHLKnG28AwszsxxtGtFYZJNKHAl",
+                                "rating": "4.9",
+                                "reviews": "120+ Değerlendirme"
+                            },
+                            {
+                                "name": "Dr. Selin Akça",
+                                "role": "Ekokardiyografi Uzmanı",
+                                "tag": "Doçent",
+                                "image": "https:\/\/lh3.googleusercontent.com\/aida-public\/AB6AXuCF5aI4XnnCIU4sce-ZTXldt9BfvFz4gSnV67JngQT9HYTbss99BIAm95u_HyWzbRWkxe5IQElmf321uEaXqHghzqQkfM4b0VaIlyfXDq8Zlix101-yS1ordhFc22XI73A-_jttzMCRGKk5s0UV_qogMo8PW-tFZL4508C1UeXqyLdfq2yWznZ4_nYV9oiqAO2n2c0TExN_TbtadkYP8jYqwNiBl7B2qzCZyZdzsIZp90IlrTCMJXDIvka4bv6DpEbaTqqjqA8Ab9ll",
+                                "rating": "5.0",
+                                "reviews": "85+ Değerlendirme"
+                            },
+                            {
+                                "name": "Dr. Caner Demir",
+                                "role": "Elektrofizyoloji",
+                                "tag": "Uzman",
+                                "image": "https:\/\/lh3.googleusercontent.com\/aida-public\/AB6AXuB6BiqymJRw0lVXcpIO0aPVxRBOhvpRq18nFCzIu8DH09Q7538tIlhEuWhzdtG6dhGSVEUCd2GIH0P9qbQuzEJ1oYNNhmrfdBP_WWXcuDo39Jn-MML5uu9BGmp8CHdPIUgqEQia-GxQlpWZ9Y06N_OZYKuGEqhD-gY-KhepkWBo8N3BrHwM5VTq7Jig0MXUHcgEjKXWfahZJctZrpPYudtJHND507qi-_w7rGvEH9nRPCHW1EXkq5xQ9QDAOprZkrPXTIifRZ2QWRWm",
+                                "rating": "4.8",
+                                "reviews": "150+ Değerlendirme"
+                            },
+                            {
+                                "name": "Dr. Merve Tan",
+                                "role": "Koroner Yoğun Bakım",
+                                "tag": "Uzman",
+                                "image": "https:\/\/lh3.googleusercontent.com\/aida-public\/AB6AXuCkALxiqOp9wtAr3Emm2Na6jvrHs3gSUJ_1YXq6wiM-xvNDGPdZI5COOvfDmS3JPcH1uiBJomLyqu7kXbA-a9Uj4ha5hCcafAoYpdt9RF8KUxqvTROoEwwWjoFoa2545DBxjNHNlNnFYnc4speehdAX0OAzRs6eArHdLasZ_B2Kd3ecRvpqCo4vQYnoSjuOQIPdEBZSFoe6ymD4HRu7v4iB3yftmX4PSsI2OvYIUHvTpAzQ6mBpq23JiSNM_Nrn8XU9cFmZjo-W1mqL",
+                                "rating": "4.9",
+                                "reviews": "92+ Değerlendirme"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "id": "section_kardiyoloji_cta",
+                    "type": "treatment_cta_ethereal",
+                    "order": 4,
+                    "data": {
+                        "title": "Kalbinizi Ertelemeyin",
+                        "description": "Kalp sağlığınızla ilgili şüphelerinizi gidermek ve uzman kadromuzdan profesyonel destek almak için hemen randevunuzu oluşturun.",
+                        "primary_btn_text": "Randevu Al",
+                        "primary_btn_link": "#contact",
+                        "secondary_btn_text": "Bizi Arayın",
+                        "secondary_btn_link": "tel:4440633"
+                    }
+                }
+            ]
+        },
+        "tedavilerimiz": {
+            "title": "Tedavilerimiz",
+            "sections": [
+                {
+                    "id": "section_tedavilerimiz_services",
+                    "type": "services_ethereal",
+                    "order": 1,
+                    "data": {
+                        "title": "Tedavi Hizmetlerimiz",
+                        "description": "YouClinic bünyesinde sunulan ileri teknoloji tanı ve tedavi yöntemlerini aşağıda inceleyebilirsiniz.",
+                        "items": [
+                            {
+                                "title": "Kardiyoloji",
+                                "icon": "favorite",
+                                "image": "https:\/\/lh3.googleusercontent.com\/aida-public\/AB6AXuCpufxwodTlZ29As-QpOQ0b264hVusG7Bhia97cds0AuxlGqBiyAicNidE-2F9-VbYMgnaVm3_iH9sbtw6CU8eR3J_SgqsPO_owf4Lft-bh4_yZ4lxlWFDV83uos035Wh8e5Na_jBh3ph1F8mOkQZ9bNJV23aZJn5lyhq98QMo533k-76plHnc06yb6DmiVtHOA_raaRuS1iVJ51O8Sy-m34hlNw3p1AsfEr4Jk28lx8mPiF1ooX_z1kbPvDRS0gKxroCJmxZlMTsUV",
+                                "link": "\/page.php?id=kardiyoloji",
+                                "description": "Kalp sağlığınız için EKG, Ekokardiyografi (Eko), Koroner Anjiyografi (Anjiyo) gibi en modern tanı ve tedavi yöntemleri."
+                            },
+                            {
+                                "title": "Diş Hekimliği",
+                                "icon": "dentistry",
+                                "image": "https:\/\/lh3.googleusercontent.com\/aida-public\/AB6AXuCoxyxiBNTwnY63BdRuHZx3WXcSLrhOo_qVE0tUHyRrJ1q0M4OTqrKOdcDwcCq5dbi-lVIKmGMexhrdPzj_0-3VSJXaYwwls3xnik0Y00-arEqnsBlWhqam4-_Y8nwncQ1786mKRGlzd9JjwUVOiCFEI-tCQbHybMOA9lvvikJ8Xq5JAZm7HdlH_742-Zw0Ekz_q7VeD9s_QYguZmJM5z3W2VE--7YQvB1kZx9IdKvrj-D9utnMrbdFGivadQCEv5eZON4awD5w8ahx",
+                                "link": "#",
+                                "description": "Hollywood Smile estetik gülüş tasarımı, zirkonyum kaplama, modern implant tedavileri ve kapsamlı ağız ve diş sağlığı çözümleri."
+                            },
+                            {
+                                "title": "Nöroloji",
+                                "icon": "psychology",
+                                "image": "https:\/\/lh3.googleusercontent.com\/aida-public\/AB6AXuA2St1-4bb7mYmEID27wFmBm5NrQG_NjNeskDYBZC_FxO8JCAWBPVbuYzcBr-WBOKXrkMd8ExsmkBjSZX3N7FKynjAsxNbhyStHi9LzaeNcHAcDTxp13J4lA6N0nLDpTZJiIjtQVrnjQqmpihNv6wn1jPhs5xRZWMv7eRXHrOSgykBWuXugetwU8e2Lbkkf1fGDz_WQtTCbZzTYgk9keLosqht4htLB5RgO3AIORxvmnECvAJETnd-fyfQZIBUn3w8rV1LLY4M8aEIo",
+                                "link": "\/page.php?id=noroloji",
+                                "description": "Beyin ve sinir sistemi hastalıklarında uzman teşhis kadrosu; Migren tedavisi, Epilepsi takibi, EEG\/EMG tetkikleri ve demans takibi."
+                            },
+                            {
+                                "title": "Onkoloji",
+                                "icon": "grid_on",
+                                "image": "",
+                                "link": "\/page.php?id=onkoloji",
+                                "description": "Kanser tanı ve tedavisinde multidisipliner tümör konseyi yaklaşımı, modern kemoterapi ünitesi ve Onko-Diyet, Psiko-Onkoloji destek tedavileri."
+                            },
+                            {
+                                "title": "Pediatri",
+                                "icon": "child_care",
+                                "image": "",
+                                "link": "#",
+                                "description": "Çocuklarımızın gelişimi, rutin sağlık taramaları ve çocuk hastalıklarında şefkatli, profesyonel ve uzman bakım hizmetleri."
+                            },
+                            {
+                                "title": "Genel Cerrahi",
+                                "icon": "content_cut",
+                                "image": "",
+                                "link": "#",
+                                "description": "Minimal invaziv (laparoskopik) cerrahi yöntemler ve ileri teknolojik altyapıyla güvenli ve konforlu genel cerrahi operasyonları."
+                            }
+                        ]
                     }
                 }
             ]

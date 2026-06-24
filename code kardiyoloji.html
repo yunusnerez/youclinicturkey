@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+
+<html class="light" lang="tr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Kardiyoloji - MEDLAB Healthcare</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;600;800&family=Inter:wght@400;600&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Manrope:wght@100..900&display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-tertiary-container": "#666768",
+                    "primary-container": "#e0e7ff",
+                    "surface-container-low": "#eff4ff",
+                    "outline-variant": "#c6c6cd",
+                    "on-secondary-fixed-variant": "#46464f",
+                    "surface-dim": "#cbdbf5",
+                    "surface-variant": "#d3e4fe",
+                    "on-primary-fixed-variant": "#3f4759",
+                    "on-secondary": "#ffffff",
+                    "on-primary": "#ffffff",
+                    "inverse-primary": "#bfc6dd",
+                    "on-primary-fixed": "#141b2c",
+                    "on-error": "#ffffff",
+                    "tertiary-fixed-dim": "#c6c6c7",
+                    "on-secondary-fixed": "#1a1b23",
+                    "primary-fixed": "#dbe2fa",
+                    "surface-tint": "#575e72",
+                    "on-error-container": "#93000a",
+                    "inverse-on-surface": "#eaf1ff",
+                    "primary": "#575e72",
+                    "on-primary-container": "#60677b",
+                    "on-secondary-container": "#64636d",
+                    "surface-container-lowest": "#ffffff",
+                    "background": "#f8f9ff",
+                    "surface-container-high": "#dce9ff",
+                    "secondary": "#5d5d67",
+                    "tertiary-container": "#e7e7e7",
+                    "surface-container-highest": "#d3e4fe",
+                    "on-background": "#0b1c30",
+                    "on-tertiary": "#ffffff",
+                    "error-container": "#ffdad6",
+                    "tertiary": "#5d5f5f",
+                    "on-surface-variant": "#45464c",
+                    "tertiary-fixed": "#e2e2e2",
+                    "secondary-container": "#e3e1ed",
+                    "outline": "#76777d",
+                    "secondary-fixed": "#e3e1ed",
+                    "on-tertiary-fixed-variant": "#454747",
+                    "surface-container": "#e5eeff",
+                    "surface": "#f8f9ff",
+                    "on-tertiary-fixed": "#1a1c1c",
+                    "on-surface": "#0b1c30",
+                    "inverse-surface": "#213145",
+                    "secondary-fixed-dim": "#c7c5d1",
+                    "error": "#ba1a1a",
+                    "primary-fixed-dim": "#bfc6dd",
+                    "surface-bright": "#f8f9ff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "unit": "8px",
+                    "gutter": "24px",
+                    "container-margin": "32px",
+                    "component-gap": "16px",
+                    "section-padding": "64px"
+            },
+            "fontFamily": {
+                    "headline-xl": ["Manrope"],
+                    "headline-lg-mobile": ["Manrope"],
+                    "body-sm": ["Inter"],
+                    "headline-lg": ["Manrope"],
+                    "body-md": ["Inter"],
+                    "label-md": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-xl": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "300"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "400"}],
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "400"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #f8f9ff;
+            color: #0b1c30;
+            overflow-x: hidden;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.4);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: inset 0 0 20px rgba(255, 255, 255, 0.5);
+        }
+
+        .aurora-glow {
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(224, 231, 255, 0.4) 0%, rgba(224, 231, 255, 0) 70%);
+            filter: blur(60px);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+
+        .transition-gentle {
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .hover-scale:hover {
+            transform: scale(1.02);
+        }
+
+        .floating {
+            animation: floating 6s ease-in-out infinite;
+        }
+
+        @keyframes floating {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+    </style>
+</head>
+<body class="font-body-md text-body-md selection:bg-primary-container selection:text-primary">
+<!-- Background Elements -->
+<div class="aurora-glow top-[-200px] left-[-100px]"></div>
+<div class="aurora-glow bottom-[-200px] right-[-100px]"></div>
+<!-- TopNavBar -->
+<header class="bg-surface/30 dark:bg-surface-container/30 backdrop-blur-xl docked full-width top-0 sticky z-50 border-b border-white/30 dark:border-white/10 shadow-inner dark:shadow-none transition-all duration-300">
+<div class="flex justify-between items-center w-full px-container-margin py-unit h-20 max-w-7xl mx-auto">
+<div class="flex items-center gap-3">
+<img alt="MEDLAB" class="h-10 w-10 object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAmUGH6CnBeZfekfHm-AJPZKmWGixmbnRMk3ghYBF_phtERuCDVQ6KbEiVD9-ZYHH8duweVgjl7UkyWAeYEPv3caeAen4SWqKc0MXz89G45AKrBogHq2EL1QX5t18RcBLWhpZKn1mFy42MDVnbsiN5vzZz8YY43SdslCbyV11LlrM2muCSGS7XhGAJa3ORtlQK9zuw5TW_TLV5ggVR50fPons4HzrI1pXNETk-ltv4CcCfw0jK2Y-7wsZoSUF65HUPVA19x8A83jfO9"/>
+<span class="font-headline-lg text-headline-lg tracking-tighter text-primary dark:text-primary-fixed-dim">MEDLAB</span>
+</div>
+<nav class="hidden md:flex items-center gap-gutter">
+<a class="text-on-surface-variant dark:text-on-secondary-fixed-variant hover:text-primary dark:hover:text-primary-fixed transition-colors duration-300 font-bold border-b-2 border-primary" href="#">Services</a>
+<a class="text-on-surface-variant dark:text-on-secondary-fixed-variant hover:text-primary dark:hover:text-primary-fixed transition-colors duration-300" href="#">Doctors</a>
+<a class="text-on-surface-variant dark:text-on-secondary-fixed-variant hover:text-primary dark:hover:text-primary-fixed transition-colors duration-300" href="#">Clinics</a>
+<a class="text-on-surface-variant dark:text-on-secondary-fixed-variant hover:text-primary dark:hover:text-primary-fixed transition-colors duration-300" href="#">About</a>
+</nav>
+<div class="flex items-center gap-component-gap">
+<div class="hidden lg:flex items-center glass-card px-4 py-2 rounded-full border-none shadow-none text-primary">
+<span class="material-symbols-outlined mr-2">search</span>
+<span class="text-body-sm opacity-60">Ara...</span>
+</div>
+<button class="bg-primary text-on-primary px-6 py-2.5 rounded-full font-label-md transition-all duration-300 active:scale-95 shadow-lg shadow-primary/20">
+                    Book Appointment
+                </button>
+</div>
+</div>
+</header>
+<main class="max-w-7xl mx-auto px-container-margin pt-section-padding">
+<!-- Hero Section -->
+<section class="relative mb-section-padding">
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter items-center">
+<div class="z-10">
+<div class="inline-flex items-center gap-2 bg-primary-container text-on-primary-container px-4 py-1.5 rounded-full font-label-md mb-6">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">favorite</span>
+                        UZMANLIK ALANI
+                    </div>
+<h1 class="font-headline-xl text-headline-xl text-on-background mb-6">Kardiyoloji</h1>
+<p class="text-on-surface-variant text-lg max-w-xl leading-relaxed mb-8">
+                        Kalp sağlığınız, hayat kalitenizin merkezindedir. MEDLAB bünyesindeki Kardiyoloji birimi, en son teknolojik imkanlar ve multidisipliner yaklaşımla, kalbinizin her atışına profesyonel bir hassasiyetle yaklaşıyor.
+                    </p>
+<div class="flex flex-wrap gap-4">
+<button class="bg-primary text-on-primary px-8 py-4 rounded-full font-label-md transition-gentle hover-scale shadow-xl shadow-primary/30">Randevu Al</button>
+<button class="glass-card text-primary px-8 py-4 rounded-full font-label-md transition-gentle hover:bg-white/50">Hizmetlerimiz</button>
+</div>
+</div>
+<div class="relative h-[500px] rounded-[40px] overflow-hidden glass-card group">
+<img class="w-full h-full object-cover transition-gentle group-hover:scale-110" data-alt="A professional medical environment featuring high-tech cardiology equipment in a bright, ethereal clinical setting. Soft natural light flows through frosted glass windows, illuminating a clean, minimalist room with calming lavender and soft blue accents. The atmosphere is serene, high-end, and technologically advanced, reflecting a premium healthcare brand like MEDLAB. Professional cardiology tools like ECG monitors are visible but rendered in a non-threatening, soft-focus manner." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAigjtAfyp6NNSLacGHdZ0NqA-WYYTJYKYLEU37oA4YXjTMm-MzxPRH217MesddH8k4DIEpfeIx-IzEoKSVcENth2RW8mvgz6a9u2kfejLh-NOXMpwRsd17iWJuExh_KOOSY1rsXYXJbR9YxTI5pmccksxpaIZC7ha45gSiBWnHmhfXLW45i-f9ZIl-50ci4OWyxe-XT8bYGpR8azQKjnpd6ZAbpDeGsaZL9uLE3q-nVlcZwE-3-1qFeaJlOU668C1GJun4GEwwvZEV"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background/80 to-transparent"></div>
+<div class="absolute bottom-8 left-8 p-6 glass-card rounded-2xl max-w-xs floating">
+<div class="flex items-center gap-3 mb-2 text-primary">
+<span class="material-symbols-outlined">verified</span>
+<span class="font-label-md">GÜVENİLİR TEKNOLOJİ</span>
+</div>
+<p class="text-body-sm text-on-surface-variant">2024 standartlarında en gelişmiş teşhis ve tedavi cihazları.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Tedavi Yöntemleri (Bento Grid) -->
+<section class="mb-section-padding">
+<div class="text-center mb-12">
+<h2 class="font-headline-lg text-headline-lg text-on-background mb-4">Tedavi Yöntemleri</h2>
+<div class="h-1 w-20 bg-primary-container mx-auto rounded-full"></div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-component-gap">
+<!-- EKG -->
+<div class="glass-card p-8 rounded-[32px] flex flex-col items-center text-center transition-gentle hover-scale border-white/40">
+<div class="w-16 h-16 bg-primary-container rounded-2xl flex items-center justify-center text-primary mb-6">
+<span class="material-symbols-outlined text-4xl">ecg</span>
+</div>
+<h3 class="font-headline-lg-mobile text-on-background mb-3">EKG</h3>
+<p class="text-on-surface-variant text-body-sm leading-relaxed">Kalbin elektriksel aktivitesinin detaylı analizi ile ritim bozukluklarının anlık tespiti.</p>
+</div>
+<!-- Eko -->
+<div class="glass-card p-8 rounded-[32px] flex flex-col items-center text-center transition-gentle hover-scale border-white/40 md:mt-12">
+<div class="w-16 h-16 bg-surface-variant rounded-2xl flex items-center justify-center text-primary mb-6">
+<span class="material-symbols-outlined text-4xl">radiology</span>
+</div>
+<h3 class="font-headline-lg-mobile text-on-background mb-3">Eko</h3>
+<p class="text-on-surface-variant text-body-sm leading-relaxed">Ultrasonik ses dalgaları ile kalp kapakçıkları ve kalp kasının canlı görüntülenmesi.</p>
+</div>
+<!-- Anjiyo -->
+<div class="glass-card p-8 rounded-[32px] flex flex-col items-center text-center transition-gentle hover-scale border-white/40">
+<div class="w-16 h-16 bg-primary-container rounded-2xl flex items-center justify-center text-primary mb-6">
+<span class="material-symbols-outlined text-4xl">monitoring</span>
+</div>
+<h3 class="font-headline-lg-mobile text-on-background mb-3">Anjiyo</h3>
+<p class="text-on-surface-variant text-body-sm leading-relaxed">Damar tıkanıklıklarının tespiti ve girişimsel yöntemlerle kalp sağlığının korunması.</p>
+</div>
+</div>
+</section>
+<!-- Hizmetlerimiz & Neden Biz? (Asymmetric Layout) -->
+<section class="mb-section-padding">
+<div class="flex flex-col lg:flex-row gap-gutter">
+<div class="lg:w-1/2">
+<div class="glass-card p-10 rounded-[40px] h-full">
+<h2 class="font-headline-lg text-headline-lg text-on-background mb-8">Neden MEDLAB?</h2>
+<ul class="space-y-6">
+<li class="flex gap-4">
+<span class="material-symbols-outlined text-primary text-[28px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<div>
+<h4 class="font-bold text-on-background">Yüksek Çözünürlüklü Görüntüleme</h4>
+<p class="text-on-surface-variant text-body-sm">Hastalıkların en erken evrede tespiti için yapay zeka destekli görüntüleme.</p>
+</div>
+</li>
+<li class="flex gap-4">
+<span class="material-symbols-outlined text-primary text-[28px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<div>
+<h4 class="font-bold text-on-background">Kişiselleştirilmiş Bakım</h4>
+<p class="text-on-surface-variant text-body-sm">Her hasta için genetik ve yaşam tarzı faktörleri gözetilen özel tedavi planı.</p>
+</div>
+</li>
+<li class="flex gap-4">
+<span class="material-symbols-outlined text-primary text-[28px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<div>
+<h4 class="font-bold text-on-background">24/7 Acil Müdahale</h4>
+<p class="text-on-surface-variant text-body-sm">Kritik anlarda uzman ekibimizle her zaman hazırız.</p>
+</div>
+</li>
+</ul>
+</div>
+</div>
+<div class="lg:w-1/2 grid grid-cols-1 gap-component-gap">
+<div class="glass-card p-8 rounded-[40px] flex items-center gap-6 group hover:bg-white/60 transition-gentle">
+<div class="bg-primary-container/40 p-4 rounded-2xl group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-primary">heart_plus</span>
+</div>
+<div>
+<h4 class="font-bold text-on-background">Kalp Yetersizliği Takibi</h4>
+<p class="text-on-surface-variant text-body-sm">Kronik hastalar için düzenli ve dijital izleme sistemleri.</p>
+</div>
+</div>
+<div class="glass-card p-8 rounded-[40px] flex items-center gap-6 group hover:bg-white/60 transition-gentle">
+<div class="bg-primary-container/40 p-4 rounded-2xl group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-primary">pulse_alert</span>
+</div>
+<div>
+<h4 class="font-bold text-on-background">Hipertansiyon Kliniği</h4>
+<p class="text-on-surface-variant text-body-sm">Tansiyon yönetimi ve komplikasyonların önlenmesi.</p>
+</div>
+</div>
+<div class="glass-card p-8 rounded-[40px] flex items-center gap-6 group hover:bg-white/60 transition-gentle">
+<div class="bg-primary-container/40 p-4 rounded-2xl group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-primary">monitor_heart</span>
+</div>
+<div>
+<h4 class="font-bold text-on-background">Kapak Hastalıkları</h4>
+<p class="text-on-surface-variant text-body-sm">Girişimsel olmayan yöntemlerle kapak tamiri değerlendirmesi.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Specialists Section -->
+<section class="mb-section-padding">
+<div class="flex justify-between items-end mb-12">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-on-background mb-2">Uzman Kadromuz</h2>
+<p class="text-on-surface-variant">Alanında deneyimli kardiyoloji uzmanlarımız.</p>
+</div>
+<button class="text-primary font-label-md flex items-center gap-2 hover:underline">
+                    Tümünü Gör <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-component-gap">
+<!-- Doctor 1 -->
+<div class="glass-card p-4 rounded-[32px] group cursor-pointer overflow-hidden border-white/20">
+<div class="h-64 w-full rounded-2xl overflow-hidden mb-4 relative">
+<img class="w-full h-full object-cover transition-gentle group-hover:scale-105" data-alt="A professional portrait of a senior male cardiologist with a kind smile, wearing a white medical coat and a stethoscope. He is positioned in a modern, softly-lit clinic with a clean aesthetic. The background features a gentle bokeh of medical monitors and indoor plants, reinforcing a 'Soft & Dreamy' high-end healthcare atmosphere." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCnjhXhkhQ3t2J5-A49qOCaw3G7TsF982nPc9fCvCrEz9QJPmh7PuR6mtMHXpaz1NrAfD4P4Op8-s4iOGRDQ-OXd7EMsUHYWgzw5nREOQBZI4prugbmyIKpVsRxGFEt2dNRs5MfrEQsTrWVJjKwnmZSqRLXh46m0Hi1j6wWFGPCs9T-5K0adX9i8XyLaAnA9p1O2uJLfJ5jNLycXw6ybB78ESfQmOiRvUCGD2rAdhcspu-00FhXiIHLKnG28AwszsxxtGtFYZJNKHAl"/>
+<div class="absolute top-4 right-4 bg-primary text-on-primary px-3 py-1 rounded-full text-[10px] font-label-md uppercase tracking-widest">Profesör</div>
+</div>
+<div class="px-2 pb-2">
+<h4 class="font-bold text-on-background text-lg">Dr. Ahmet Yılmaz</h4>
+<p class="text-on-surface-variant text-body-sm mb-4">Girişimsel Kardiyoloji</p>
+<div class="flex items-center gap-1 text-primary">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="text-body-sm font-bold">4.9</span>
+<span class="text-on-surface-variant text-[12px] ml-1">(120+ Değerlendirme)</span>
+</div>
+</div>
+</div>
+<!-- Doctor 2 -->
+<div class="glass-card p-4 rounded-[32px] group cursor-pointer overflow-hidden border-white/20">
+<div class="h-64 w-full rounded-2xl overflow-hidden mb-4 relative">
+<img class="w-full h-full object-cover transition-gentle group-hover:scale-105" data-alt="A professional portrait of a female cardiologist with a confident and empathetic expression, wearing a white lab coat over a blue blouse. The setting is a minimalist, ethereal hospital office with large windows showing a soft-focus garden outside. The lighting is bright and airy, using the MEDLAB color palette of soft indigos and whites." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCF5aI4XnnCIU4sce-ZTXldt9BfvFz4gSnV67JngQT9HYTbss99BIAm95u_HyWzbRWkxe5IQElmf321uEaXqHghzqQkfM4b0VaIlyfXDq8Zlix101-yS1ordhFc22XI73A-_jttzMCRGKk5s0UV_qogMo8PW-tFZL4508C1UeXqyLdfq2yWznZ4_nYV9oiqAO2n2c0TExN_TbtadkYP8jYqwNiBl7B2qzCZyZdzsIZp90IlrTCMJXDIvka4bv6DpEbaTqqjqA8Ab9ll"/>
+<div class="absolute top-4 right-4 bg-primary text-on-primary px-3 py-1 rounded-full text-[10px] font-label-md uppercase tracking-widest">Doçent</div>
+</div>
+<div class="px-2 pb-2">
+<h4 class="font-bold text-on-background text-lg">Dr. Selin Akça</h4>
+<p class="text-on-surface-variant text-body-sm mb-4">Ekokardiyografi Uzmanı</p>
+<div class="flex items-center gap-1 text-primary">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="text-body-sm font-bold">5.0</span>
+<span class="text-on-surface-variant text-[12px] ml-1">(85+ Değerlendirme)</span>
+</div>
+</div>
+</div>
+<!-- Doctor 3 -->
+<div class="glass-card p-4 rounded-[32px] group cursor-pointer overflow-hidden border-white/20">
+<div class="h-64 w-full rounded-2xl overflow-hidden mb-4 relative">
+<img class="w-full h-full object-cover transition-gentle group-hover:scale-105" data-alt="A middle-aged male cardiologist in a modern professional healthcare uniform. He is standing in a brightly lit, glass-walled corridor of a high-end medical clinic. The aesthetic is clean and serene with a soft bloom effect. Professional lighting highlights his face, suggesting expertise and reliability." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB6BiqymJRw0lVXcpIO0aPVxRBOhvpRq18nFCzIu8DH09Q7538tIlhEuWhzdtG6dhGSVEUCd2GIH0P9qbQuzEJ1oYNNhmrfdBP_WWXcuDo39Jn-MML5uu9BGmp8CHdPIUgqEQia-GxQlpWZ9Y06N_OZYKuGEqhD-gY-KhepkWBo8N3BrHwM5VTq7Jig0MXUHcgEjKXWfahZJctZrpPYudtJHND507qi-_w7rGvEH9nRPCHW1EXkq5xQ9QDAOprZkrPXTIifRZ2QWRWm"/>
+<div class="absolute top-4 right-4 bg-primary text-on-primary px-3 py-1 rounded-full text-[10px] font-label-md uppercase tracking-widest">Uzman</div>
+</div>
+<div class="px-2 pb-2">
+<h4 class="font-bold text-on-background text-lg">Dr. Caner Demir</h4>
+<p class="text-on-surface-variant text-body-sm mb-4">Elektrofizyoloji</p>
+<div class="flex items-center gap-1 text-primary">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="text-body-sm font-bold">4.8</span>
+<span class="text-on-surface-variant text-[12px] ml-1">(150+ Değerlendirme)</span>
+</div>
+</div>
+</div>
+<!-- Doctor 4 -->
+<div class="glass-card p-4 rounded-[32px] group cursor-pointer overflow-hidden border-white/20">
+<div class="h-64 w-full rounded-2xl overflow-hidden mb-4 relative">
+<img class="w-full h-full object-cover transition-gentle group-hover:scale-105" data-alt="A portrait of a smiling female cardiologist in a pristine medical environment. She has a stethoscope around her neck and wears a light blue surgical scrub under a white coat. The background is a soft, dreamy blur of a modern medical facility with clinical precision yet warm, human atmosphere. Soft light mode aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCkALxiqOp9wtAr3Emm2Na6jvrHs3gSUJ_1YXq6wiM-xvNDGPdZI5COOvfDmS3JPcH1uiBJomLyqu7kXbA-a9Uj4ha5hCcafAoYpdt9RF8KUxqvTROoEwwWjoFoa2545DBxjNHNlNnFYnc4speehdAX0OAzRs6eArHdLasZ_B2Kd3ecRvpqCo4vQYnoSjuOQIPdEBZSFoe6ymD4HRu7v4iB3yftmX4PSsI2OvYIUHvTpAzQ6mBpq23JiSNM_Nrn8XU9cFmZjo-W1mqL"/>
+<div class="absolute top-4 right-4 bg-primary text-on-primary px-3 py-1 rounded-full text-[10px] font-label-md uppercase tracking-widest">Uzman</div>
+</div>
+<div class="px-2 pb-2">
+<h4 class="font-bold text-on-background text-lg">Dr. Merve Tan</h4>
+<p class="text-on-surface-variant text-body-sm mb-4">Koroner Yoğun Bakım</p>
+<div class="flex items-center gap-1 text-primary">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="text-body-sm font-bold">4.9</span>
+<span class="text-on-surface-variant text-[12px] ml-1">(92+ Değerlendirme)</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- CTA Section -->
+<section class="mb-section-padding">
+<div class="relative glass-card bg-primary p-12 rounded-[48px] overflow-hidden text-center">
+<div class="aurora-glow !bg-white/20 top-[-200px] left-[-100px]"></div>
+<div class="relative z-10">
+<h2 class="font-headline-xl text-headline-xl text-white mb-6">Kalbinizi Ertelemeyin</h2>
+<p class="text-white/80 text-lg max-w-2xl mx-auto mb-10">
+                        Check-up veya şikayetleriniz için bugün randevunuzu oluşturun. Uzman ekibimiz sizi en kısa sürede geri arayacaktır.
+                    </p>
+<div class="flex flex-col sm:flex-row justify-center gap-4">
+<button class="bg-white text-primary px-10 py-5 rounded-full font-bold transition-gentle hover-scale shadow-2xl">Randevu Al</button>
+<button class="bg-white/10 text-white border border-white/30 backdrop-blur-md px-10 py-5 rounded-full font-bold transition-gentle hover:bg-white/20">Bize Ulaşın</button>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full py-section-padding px-container-margin flex flex-col md:flex-row justify-between items-center gap-component-gap bg-surface-container-low/50 dark:bg-surface-container-lowest/10 backdrop-blur-md full-width mt-section-padding border-t border-white/20">
+<div class="flex flex-col items-center md:items-start gap-4">
+<div class="flex items-center gap-3">
+<img alt="MEDLAB" class="h-8 w-8 object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAmUGH6CnBeZfekfHm-AJPZKmWGixmbnRMk3ghYBF_phtERuCDVQ6KbEiVD9-ZYHH8duweVgjl7UkyWAeYEPv3caeAen4SWqKc0MXz89G45AKrBogHq2EL1QX5t18RcBLWhpZKn1mFy42MDVnbsiN5vzZz8YY43SdslCbyV11LlrM2muCSGS7XhGAJa3ORtlQK9zuw5TW_TLV5ggVR50fPons4HzrI1pXNETk-ltv4CcCfw0jK2Y-7wsZoSUF65HUPVA19x8A83jfO9"/>
+<span class="font-headline-lg text-headline-lg text-primary dark:text-primary-fixed">MEDLAB</span>
+</div>
+<p class="text-on-surface-variant dark:text-on-secondary-fixed-variant max-w-xs text-center md:text-left text-body-sm">
+                Geleceğin sağlık teknolojileri, bugünün şefkatiyle birleşiyor.
+            </p>
+<span class="text-on-surface-variant dark:text-on-secondary-fixed-variant text-body-sm opacity-60">© 2024 MEDLAB Healthcare. All rights reserved.</span>
+</div>
+<div class="flex flex-wrap justify-center gap-gutter">
+<a class="text-on-surface-variant dark:text-on-secondary-fixed-variant hover:text-primary dark:hover:text-primary-fixed transition-colors text-body-sm" href="#">Privacy Policy</a>
+<a class="text-on-surface-variant dark:text-on-secondary-fixed-variant hover:text-primary dark:hover:text-primary-fixed transition-colors text-body-sm" href="#">Terms of Service</a>
+<a class="text-on-surface-variant dark:text-on-secondary-fixed-variant hover:text-primary dark:hover:text-primary-fixed transition-colors text-body-sm" href="#">Contact Us</a>
+<a class="text-on-surface-variant dark:text-on-secondary-fixed-variant hover:text-primary dark:hover:text-primary-fixed transition-colors text-body-sm" href="#">Support</a>
+</div>
+<div class="flex gap-4">
+<a class="w-10 h-10 flex items-center justify-center rounded-full glass-card hover:bg-primary-container transition-gentle" href="#">
+<span class="material-symbols-outlined text-primary text-[20px]">share</span>
+</a>
+<a class="w-10 h-10 flex items-center justify-center rounded-full glass-card hover:bg-primary-container transition-gentle" href="#">
+<span class="material-symbols-outlined text-primary text-[20px]">mail</span>
+</a>
+</div>
+</footer>
+<script>
+        // Simple scroll effect for TopNavBar
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 50) {
+                header.classList.add('py-2', 'h-16', 'bg-white/80');
+                header.classList.remove('h-20', 'bg-surface/30');
+            } else {
+                header.classList.remove('py-2', 'h-16', 'bg-white/80');
+                header.classList.add('h-20', 'bg-surface/30');
+            }
+        });
+
+        // Entrance animations for cards
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('opacity-100', 'translate-y-0');
+                    entry.target.classList.remove('opacity-0', 'translate-y-10');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.glass-card').forEach(card => {
+            card.classList.add('opacity-0', 'translate-y-10', 'transition-all', 'duration-700');
+            observer.observe(card);
+        });
+    </script>
+</body></html>

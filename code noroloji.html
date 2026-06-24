@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+
+<html class="light" lang="tr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Nöroloji - MEDLAB</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;600;800&amp;family=Inter:wght@400;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-tertiary-container": "#666768",
+                    "primary-container": "#e0e7ff",
+                    "surface-container-low": "#eff4ff",
+                    "outline-variant": "#c6c6cd",
+                    "on-secondary-fixed-variant": "#46464f",
+                    "surface-dim": "#cbdbf5",
+                    "surface-variant": "#d3e4fe",
+                    "on-primary-fixed-variant": "#3f4759",
+                    "on-secondary": "#ffffff",
+                    "on-primary": "#ffffff",
+                    "inverse-primary": "#bfc6dd",
+                    "on-primary-fixed": "#141b2c",
+                    "on-error": "#ffffff",
+                    "tertiary-fixed-dim": "#c6c6c7",
+                    "on-secondary-fixed": "#1a1b23",
+                    "primary-fixed": "#dbe2fa",
+                    "surface-tint": "#575e72",
+                    "on-error-container": "#93000a",
+                    "inverse-on-surface": "#eaf1ff",
+                    "primary": "#575e72",
+                    "on-primary-container": "#60677b",
+                    "on-secondary-container": "#64636d",
+                    "surface-container-lowest": "#ffffff",
+                    "background": "#f8f9ff",
+                    "surface-container-high": "#dce9ff",
+                    "secondary": "#5d5d67",
+                    "tertiary-container": "#e7e7e7",
+                    "surface-container-highest": "#d3e4fe",
+                    "on-background": "#0b1c30",
+                    "on-tertiary": "#ffffff",
+                    "error-container": "#ffdad6",
+                    "tertiary": "#5d5f5f",
+                    "on-surface-variant": "#45464c",
+                    "tertiary-fixed": "#e2e2e2",
+                    "secondary-container": "#e3e1ed",
+                    "outline": "#76777d",
+                    "secondary-fixed": "#e3e1ed",
+                    "on-tertiary-fixed-variant": "#454747",
+                    "surface-container": "#e5eeff",
+                    "surface": "#f8f9ff",
+                    "on-tertiary-fixed": "#1a1c1c",
+                    "on-surface": "#0b1c30",
+                    "inverse-surface": "#213145",
+                    "secondary-fixed-dim": "#c7c5d1",
+                    "error": "#ba1a1a",
+                    "primary-fixed-dim": "#bfc6dd",
+                    "surface-bright": "#f8f9ff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "1.5rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "unit": "8px",
+                    "gutter": "24px",
+                    "container-margin": "32px",
+                    "component-gap": "16px",
+                    "section-padding": "64px"
+            },
+            "fontFamily": {
+                    "headline-xl": ["Manrope"],
+                    "headline-lg-mobile": ["Manrope"],
+                    "body-sm": ["Inter"],
+                    "headline-lg": ["Manrope"],
+                    "body-md": ["Inter"],
+                    "label-md": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-xl": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "300"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "400"}],
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "400"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.4);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: inset 0 0 20px rgba(255, 255, 255, 0.5);
+        }
+        
+        .aurora-bg {
+            background: radial-gradient(circle at 10% 20%, rgba(224, 231, 255, 0.6) 0%, transparent 40%),
+                        radial-gradient(circle at 90% 80%, rgba(211, 228, 254, 0.6) 0%, transparent 40%);
+        }
+
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+
+        .active-nav {
+            position: relative;
+        }
+        .active-nav::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: currentColor;
+        }
+    </style>
+</head>
+<body class="bg-surface font-body-md text-on-surface overflow-x-hidden selection:bg-primary-container selection:text-primary">
+<!-- TopNavBar -->
+<nav class="bg-surface/30 dark:bg-surface-container/30 backdrop-blur-xl docked full-width top-0 sticky z-50 border-b border-white/30 dark:border-white/10 shadow-inner dark:shadow-none">
+<div class="flex justify-between items-center w-full px-container-margin py-unit h-20 max-w-7xl mx-auto">
+<div class="flex items-center gap-component-gap">
+<img alt="MEDLAB Logo" class="h-10 w-10 object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAmUGH6CnBeZfekfHm-AJPZKmWGixmbnRMk3ghYBF_phtERuCDVQ6KbEiVD9-ZYHH8duweVgjl7UkyWAeYEPv3caeAen4SWqKc0MXz89G45AKrBogHq2EL1QX5t18RcBLWhpZKn1mFy42MDVnbsiN5vzZz8YY43SdslCbyV11LlrM2muCSGS7XhGAJa3ORtlQK9zuw5TW_TLV5ggVR50fPons4HzrI1pXNETk-ltv4CcCfw0jK2Y-7wsZoSUF65HUPVA19x8A83jfO9"/>
+<span class="font-headline-lg text-headline-lg tracking-tighter text-primary dark:text-primary-fixed-dim">MEDLAB</span>
+</div>
+<div class="hidden md:flex gap-gutter items-center">
+<a class="text-primary dark:text-primary-fixed font-bold border-b-2 border-primary dark:border-primary-fixed font-label-md text-label-md transition-colors duration-300" href="#">Services</a>
+<a class="text-on-surface-variant dark:text-on-secondary-fixed-variant hover:text-primary transition-colors duration-300 font-label-md text-label-md" href="#">Doctors</a>
+<a class="text-on-surface-variant dark:text-on-secondary-fixed-variant hover:text-primary transition-colors duration-300 font-label-md text-label-md" href="#">Clinics</a>
+<a class="text-on-surface-variant dark:text-on-secondary-fixed-variant hover:text-primary transition-colors duration-300 font-label-md text-label-md" href="#">About</a>
+</div>
+<div class="flex items-center gap-component-gap">
+<button class="bg-primary text-on-primary px-6 py-2 rounded-full font-label-md text-label-md transition-all duration-300 active:scale-95 shadow-lg shadow-primary/20">Randevu Al</button>
+<div class="h-10 w-10 rounded-full bg-surface-container-high border border-white/40 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">person</span>
+</div>
+</div>
+</div>
+</nav>
+<main class="aurora-bg">
+<!-- Hero Section -->
+<section class="relative pt-section-padding pb-section-padding px-container-margin max-w-7xl mx-auto overflow-hidden">
+<div class="grid md:grid-cols-2 gap-gutter items-center">
+<div class="z-10">
+<div class="inline-flex items-center gap-2 bg-primary-container/50 px-4 py-1 rounded-full mb-6 text-on-primary-container border border-white/30">
+<span class="material-symbols-outlined text-[18px]">neurology</span>
+<span class="text-label-md font-label-md">UZMANLIK ALANI</span>
+</div>
+<h1 class="font-headline-xl text-headline-xl mb-6 text-on-background">Nöroloji</h1>
+<p class="text-body-md font-body-md text-on-surface-variant max-w-lg mb-8 leading-relaxed">
+                        Beyin, omurilik, çevre sinir sistemi ve kas hastalıklarının tanı ve tedavisine odaklanan tıbbi bir disiplindir. MEDLAB Nöroloji kliniğinde, sinir sisteminizin karmaşıklığını anlayan, en güncel teknolojilerle desteklenmiş şefkatli bir bakım sunuyoruz.
+                    </p>
+<div class="flex gap-4">
+<button class="bg-primary text-on-primary px-8 py-3 rounded-full font-label-md text-label-md shadow-xl shadow-primary/25 transition-transform hover:-translate-y-0.5">Hemen Başvurun</button>
+<button class="glass-panel text-primary px-8 py-3 rounded-full font-label-md text-label-md transition-transform hover:-translate-y-0.5 border border-primary/20">Daha Fazla Bilgi</button>
+</div>
+</div>
+<div class="relative">
+<!-- Decorative Glass Orbit -->
+<div class="absolute -top-10 -right-10 w-64 h-64 bg-primary-container/30 rounded-full blur-3xl"></div>
+<div class="glass-panel rounded-xl p-6 relative overflow-hidden aspect-[4/3] flex items-center justify-center">
+<div class="w-full h-full rounded-lg bg-cover bg-center" data-alt="A highly detailed and ethereal abstract digital artwork representing the neural pathways of a human brain. Glowing, translucent fibers in shades of soft lavender and cyan pulse with a gentle light, floating within a luminous, airy atmosphere. The style is weightless and dreamy, avoiding any harsh medical imagery in favor of a serene, cloud-like sanctuary aesthetic with high-intensity backdrop blurs." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuC69I44_l8XMXqearNIV6VGVLnipapfzMEnkJinsYygBdVdlGz3N9B8bYmVsVSFa5W6kFrM49TS4pRDChr-8qEhUc81xT3_X02_kn4zSi1X6giRje0lzcVsGYy3y2C-rs12224WN0qbIzY1G2_RZ0yHC2Kg_NTzTkGeCapb0WV3O10B4hHu8ckSHtpeZFHkhCtdeD27UGZ36rdULjqPu2Gy_Ef9NKqJpHW7aY3NfdHUyEoH7UmGvs_Q4Y8WuhML79VLgxEMiOtAclEv')"></div>
+</div>
+</div>
+</div>
+</section>
+<!-- Main Content Sections: Bento Style -->
+<section class="py-section-padding px-container-margin max-w-7xl mx-auto">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<!-- Beyin ve Sinir Sistemi Sağlığı -->
+<div class="md:col-span-2 glass-panel p-10 rounded-xl group hover:border-primary/30 transition-all duration-500">
+<div class="flex items-start justify-between mb-8">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-primary mb-4">Beyin ve Sinir Sistemi Sağlığı</h2>
+<p class="text-body-md text-on-surface-variant max-w-xl">Yaşam kalitenizi etkileyen baş ağrısı, baş dönmesi, epilepsi ve hareket bozuklukları gibi durumlarda kişiye özel tedavi protokolleri geliştiriyoruz.</p>
+</div>
+<span class="material-symbols-outlined text-4xl text-primary-container">psychology</span>
+</div>
+<div class="grid grid-cols-2 gap-4 mt-8">
+<div class="p-4 bg-surface-container-lowest/50 rounded-lg border border-white/20">
+<h4 class="font-label-md text-primary mb-1">Migren &amp; Baş Ağrısı</h4>
+<p class="text-body-sm text-on-surface-variant">Modern botoks ve ilaç tedavileri.</p>
+</div>
+<div class="p-4 bg-surface-container-lowest/50 rounded-lg border border-white/20">
+<h4 class="font-label-md text-primary mb-1">Epilepsi Takibi</h4>
+<p class="text-body-sm text-on-surface-variant">Dirençli vakalar için özel takip.</p>
+</div>
+</div>
+</div>
+<!-- EEG/EMG Tetkikleri -->
+<div class="glass-panel p-10 rounded-xl bg-primary-container/20 border-primary-container/30">
+<span class="material-symbols-outlined text-4xl text-primary mb-6">monitoring</span>
+<h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-background mb-4">EEG/EMG Tetkikleri</h2>
+<p class="text-body-md text-on-surface-variant mb-6">Sinir ve kas iletimlerini en hassas cihazlarla ölçerek, kesin tanıya giden yolda en güvenilir verileri sağlıyoruz.</p>
+<ul class="space-y-3">
+<li class="flex items-center gap-2 text-body-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-primary text-[18px]">check_circle</span>
+                            Dijital EEG Monitörizasyonu
+                        </li>
+<li class="flex items-center gap-2 text-body-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-primary text-[18px]">check_circle</span>
+                            İğne ve Yüzeyel EMG
+                        </li>
+</ul>
+</div>
+<!-- Hafıza Bozuklukları -->
+<div class="md:col-span-3 glass-panel p-10 rounded-xl flex flex-col md:flex-row gap-8 items-center">
+<div class="flex-1">
+<h2 class="font-headline-lg text-headline-lg text-primary mb-4">Hafıza Bozuklukları ve Demans</h2>
+<p class="text-body-md text-on-surface-variant mb-6">Alzheimer ve diğer demans türlerinde erken tanı, hastalığın seyrini yavaşlatmada kritik rol oynar. Kapsamlı nöropsikolojik testler ve ileri görüntüleme teknikleriyle hastalarımızın yanındayız.</p>
+<button class="flex items-center gap-2 text-primary font-label-md group">
+                            Detaylı Bilgi 
+                            <span class="material-symbols-outlined transition-transform group-hover:translate-x-1">arrow_forward</span>
+</button>
+</div>
+<div class="w-full md:w-1/3 aspect-video rounded-lg overflow-hidden glass-panel flex items-center justify-center p-4">
+<div class="w-full h-full bg-cover bg-center rounded-md" data-alt="A tranquil, soft-focus conceptual photograph of an elderly person and a young healthcare professional sitting together in a sun-drenched, airy medical office. The atmosphere is serene and compassionate, with high-intensity backdrop blur. Soft lavender and light blue tones dominate the scene, reflecting a peaceful clinical sanctuary. The focus is on a gentle, supportive hand gesture, conveying empathy and specialized care for memory-related conditions." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCrQykRrCVaGA6Nd2NMERqTLkbKsqSsQtszh7iVKsjiD0jLAyxjknIUstAZaf2Qo11RGmYUqMHxFCrfQcPGvTbFqiRp9cwgAkfrCdxLugWrqhAiVLmIpBvPrBRa1Bxhvuxtv0bWNT1d1eLuApDbltt41hkZMxc5uxW1kvgCRilFZU8cJIQH9Diz3scHfvst1IzPpMFtG1za3vrtpNgEDipatkUp00ZkmsvhFxSVAwJh0E1LGSL6j0QFX-ISlM_8Z2gkpdnlx1M8HADt')"></div>
+</div>
+</div>
+</div>
+</section>
+<!-- Specialists Section -->
+<section class="py-section-padding px-container-margin max-w-7xl mx-auto">
+<div class="flex justify-between items-end mb-12">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-on-background">Alanında Uzman Nörologlarımız</h2>
+<p class="text-body-md text-on-surface-variant">MEDLAB güvencesiyle en iyi hekimlerden görüş alın.</p>
+</div>
+<button class="hidden md:block text-primary border border-primary/30 px-6 py-2 rounded-full font-label-md hover:bg-primary/5 transition-colors">Tüm Kadromuz</button>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter">
+<!-- Doctor Card 1 -->
+<div class="glass-panel p-6 rounded-xl text-center group cursor-pointer">
+<div class="w-32 h-32 mx-auto mb-6 relative">
+<div class="absolute inset-0 bg-primary/10 rounded-full blur-xl scale-125 group-hover:scale-150 transition-transform duration-500"></div>
+<div class="w-full h-full rounded-full bg-cover bg-center relative z-10 border-2 border-white/50" data-alt="A professional portrait of a female neurologist with a kind and serene expression, wearing a minimalist white clinical coat. The background is a soft, out-of-focus wellness clinic with ethereal lighting and pastel blue accents. The image is bright, high-key, and conveys a sense of modern, compassionate healthcare expertise within the MEDLAB brand aesthetic." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCrO42fvLswBzG_uEwPXLwSlgx3ffmo_PvZ7HU-oKg-q9EFykJbn2OmDyIFOHFjkevbimo-fJrGFFUzcukZz4nwNHPgBaqtwRu4UVA5xe-iScxAy-AMYBy7r-C6DY_7x8FoCWB4yNrFJgXPtmQ9qn_W-3FRG_ajW84R8kZUerJciIQXBKGAwf9f8k2vAkJ4k2LeHT14J2dnZAam0XggQa6-2VvkyTAJPUbUb2uCbQFeklsZG1Kz1iphIjRH8S0yh5i0y33O954loPCD')"></div>
+</div>
+<h3 class="font-headline-lg-mobile text-headline-lg-mobile text-on-background mb-1">Prof. Dr. Elif Yılmaz</h3>
+<p class="text-label-md font-label-md text-primary mb-4">Nöroloji Uzmanı</p>
+<div class="flex justify-center gap-2 mb-6">
+<span class="bg-surface-container-low px-3 py-1 rounded-full text-[10px] font-bold text-on-surface-variant uppercase tracking-wider">Epilepsi</span>
+<span class="bg-surface-container-low px-3 py-1 rounded-full text-[10px] font-bold text-on-surface-variant uppercase tracking-wider">EEG</span>
+</div>
+<button class="w-full py-3 rounded-full bg-surface-container-highest/50 text-primary font-label-md hover:bg-primary hover:text-on-primary transition-all duration-300">Randevu Planla</button>
+</div>
+<!-- Doctor Card 2 -->
+<div class="glass-panel p-6 rounded-xl text-center group cursor-pointer">
+<div class="w-32 h-32 mx-auto mb-6 relative">
+<div class="absolute inset-0 bg-primary/10 rounded-full blur-xl scale-125 group-hover:scale-150 transition-transform duration-500"></div>
+<div class="w-full h-full rounded-full bg-cover bg-center relative z-10 border-2 border-white/50" data-alt="A professional portrait of a male neurologist in his 40s, presenting a calm and confident demeanor. He is wearing a sleek, modern medical uniform in a soft grey tone. The background is a luminous, glass-filled laboratory environment with soft-focus glows and a dreamy atmosphere. The overall feel is ethereal and clinical yet warm, aligning with a high-end wellness brand identity." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCrgv4Ti4NPbURo8p39wOnxiaiSQy9cLTyUsIO5rAs566n_UwZy8LBmPQPh2IAQ6CcM4DPvebqVvumn0lh19iex0lJINbGzpJL_vrUbamcSMAvZAf4AgWRr6hxIEMCZI177VvlJ2XNoiCOZ6WVl86J4bBSQYEE0rGaPb2nBx9rfTt3YVnVRAJ5HXqVeMxd6iNWbGXwE071SStwLWENQLuP_6Bq6dXe-5noiv7Z_tSbyAPXKQEzZcKz2nSP3FeihEyqdL7ZLhtrJVD4Z')"></div>
+</div>
+<h3 class="font-headline-lg-mobile text-headline-lg-mobile text-on-background mb-1">Doç. Dr. Selim Aksoy</h3>
+<p class="text-label-md font-label-md text-primary mb-4">Nöroloji Uzmanı</p>
+<div class="flex justify-center gap-2 mb-6">
+<span class="bg-surface-container-low px-3 py-1 rounded-full text-[10px] font-bold text-on-surface-variant uppercase tracking-wider">Demans</span>
+<span class="bg-surface-container-low px-3 py-1 rounded-full text-[10px] font-bold text-on-surface-variant uppercase tracking-wider">Hareket Boz.</span>
+</div>
+<button class="w-full py-3 rounded-full bg-surface-container-highest/50 text-primary font-label-md hover:bg-primary hover:text-on-primary transition-all duration-300">Randevu Planla</button>
+</div>
+<!-- Doctor Card 3 -->
+<div class="glass-panel p-6 rounded-xl text-center group cursor-pointer">
+<div class="w-32 h-32 mx-auto mb-6 relative">
+<div class="absolute inset-0 bg-primary/10 rounded-full blur-xl scale-125 group-hover:scale-150 transition-transform duration-500"></div>
+<div class="w-full h-full rounded-full bg-cover bg-center relative z-10 border-2 border-white/50" data-alt="A high-end professional portrait of a female doctor, a neurology specialist, looking directly at the camera with a gentle, reassuring smile. She is in a pristine, bright environment with soft aurora-like lighting in the background. The visual style is glassmorphic, clean, and ethereal, utilizing a palette of whites, soft blues, and lavenders to create a sense of patient serenity and advanced medical care." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuByviLzsEop6b0B199a9O5AUCdBLq1cbL6jElFa2ksM4rs8TxiO1ilmYm8EugMwaStuROhQkVve5k-nlj7s3JizNHPxbjNeDMCjnE4ueUrL-mZbo4lxVnOmJCw0JjQkvPTnJqVzntJPtuxMZaJx8nw4ULO8M9uyzI-nFoSbhT-Nf6duC2VQ1yAmWF8z-qY4PCtXW1-49STnS8KVdkYAg5m7_kqbDVYykSiBwUkuFWs9ab3mFWAEJoQ5i_kKkiQnaYi5R-jsmWNJULlb')"></div>
+</div>
+<h3 class="font-headline-lg-mobile text-headline-lg-mobile text-on-background mb-1">Uzm. Dr. Melis Kaya</h3>
+<p class="text-label-md font-label-md text-primary mb-4">Nöroloji Uzmanı</p>
+<div class="flex justify-center gap-2 mb-6">
+<span class="bg-surface-container-low px-3 py-1 rounded-full text-[10px] font-bold text-on-surface-variant uppercase tracking-wider">Uyku Boz.</span>
+<span class="bg-surface-container-low px-3 py-1 rounded-full text-[10px] font-bold text-on-surface-variant uppercase tracking-wider">Migren</span>
+</div>
+<button class="w-full py-3 rounded-full bg-surface-container-highest/50 text-primary font-label-md hover:bg-primary hover:text-on-primary transition-all duration-300">Randevu Planla</button>
+</div>
+</div>
+</section>
+<!-- CTA Section -->
+<section class="py-section-padding px-container-margin">
+<div class="max-w-4xl mx-auto glass-panel p-12 rounded-xl text-center relative overflow-hidden">
+<div class="absolute top-0 right-0 w-32 h-32 bg-primary/10 blur-3xl rounded-full"></div>
+<div class="absolute bottom-0 left-0 w-32 h-32 bg-primary-container/20 blur-3xl rounded-full"></div>
+<h2 class="font-headline-xl text-headline-lg-mobile md:text-headline-xl mb-6 relative z-10">Sağlığınız İçin Bir Adım Atın</h2>
+<p class="text-body-md text-on-surface-variant mb-10 max-w-xl mx-auto relative z-10">Nörolojik şikayetlerinizi ertelemeyin. Uzman kadromuz ve modern teknolojimizle size en iyi bakımı sunmak için buradayız.</p>
+<div class="flex flex-col sm:flex-row gap-4 justify-center relative z-10">
+<button class="bg-primary text-on-primary px-10 py-4 rounded-full font-label-md text-label-md shadow-2xl shadow-primary/30 hover:scale-105 transition-transform">Online Randevu Al</button>
+<button class="glass-panel border-primary/20 text-primary px-10 py-4 rounded-full font-label-md text-label-md hover:scale-105 transition-transform">Bizi Arayın: 444 0 MED</button>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-low/50 dark:bg-surface-container-lowest/10 backdrop-blur-md full-width mt-section-padding border-t border-white/20">
+<div class="w-full py-section-padding px-container-margin flex flex-col md:flex-row justify-between items-center gap-component-gap max-w-7xl mx-auto">
+<div class="flex flex-col items-center md:items-start gap-4">
+<div class="flex items-center gap-2">
+<img alt="MEDLAB Logo" class="h-8 w-8 opacity-80" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAmUGH6CnBeZfekfHm-AJPZKmWGixmbnRMk3ghYBF_phtERuCDVQ6KbEiVD9-ZYHH8duweVgjl7UkyWAeYEPv3caeAen4SWqKc0MXz89G45AKrBogHq2EL1QX5t18RcBLWhpZKn1mFy42MDVnbsiN5vzZz8YY43SdslCbyV11LlrM2muCSGS7XhGAJa3ORtlQK9zuw5TW_TLV5ggVR50fPons4HzrI1pXNETk-ltv4CcCfw0jK2Y-7wsZoSUF65HUPVA19x8A83jfO9"/>
+<span class="font-headline-lg text-headline-lg text-primary dark:text-primary-fixed">MEDLAB</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant dark:text-on-secondary-fixed-variant opacity-80 max-w-xs text-center md:text-left">
+                    Yüksek teknoloji ve şefkatli bakımın buluştuğu nokta. Sağlığınız bizim önceliğimizdir.
+                </p>
+</div>
+<div class="flex flex-wrap justify-center gap-gutter">
+<a class="text-on-surface-variant dark:text-on-secondary-fixed-variant hover:text-primary transition-colors font-body-sm text-body-sm" href="#">Privacy Policy</a>
+<a class="text-on-surface-variant dark:text-on-secondary-fixed-variant hover:text-primary transition-colors font-body-sm text-body-sm" href="#">Terms of Service</a>
+<a class="text-on-surface-variant dark:text-on-secondary-fixed-variant hover:text-primary transition-colors font-body-sm text-body-sm" href="#">Contact Us</a>
+<a class="text-on-surface-variant dark:text-on-secondary-fixed-variant hover:text-primary transition-colors font-body-sm text-body-sm" href="#">Support</a>
+</div>
+<div class="text-right">
+<p class="font-body-sm text-body-sm text-secondary dark:text-secondary-fixed">© 2024 MEDLAB Healthcare. All rights reserved.</p>
+<div class="flex justify-center md:justify-end gap-4 mt-4">
+<span class="material-symbols-outlined text-secondary hover:text-primary cursor-pointer transition-colors">public</span>
+<span class="material-symbols-outlined text-secondary hover:text-primary cursor-pointer transition-colors">mail</span>
+<span class="material-symbols-outlined text-secondary hover:text-primary cursor-pointer transition-colors">call</span>
+</div>
+</div>
+</div>
+</footer>
+<script>
+        // Simple intersection observer for reveal effects
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('opacity-100', 'translate-y-0');
+                    entry.target.classList.remove('opacity-0', 'translate-y-10');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.glass-panel').forEach(el => {
+            el.classList.add('opacity-0', 'translate-y-10', 'transition-all', 'duration-700', 'ease-out');
+            observer.observe(el);
+        });
+    </script>
+</body></html>

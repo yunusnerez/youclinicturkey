@@ -19,8 +19,49 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     // New Global Settings
     $settings['primary_color'] = $_POST['primary_color'] ?? '#2563EB';
     $settings['secondary_color'] = $_POST['secondary_color'] ?? '#1E40AF';
-    $settings['header_links'] = $_POST['header_links'] ?? [];
+    $settings['bg_color'] = $_POST['bg_color'] ?? '#FFFFFF';
+    $settings['bg_light_color'] = $_POST['bg_light_color'] ?? '#F9FAFB';
+    $settings['text_color'] = trim($_POST['text_color'] ?? '');
+    $settings['text_muted_color'] = trim($_POST['text_muted_color'] ?? '');
+    $header_links = $_POST['header_links'] ?? [];
+    $clean_links = [];
+    foreach ($header_links as $link) {
+        if (empty($link['text'])) continue;
+        $clean_link = [
+            'text' => $link['text'],
+            'url' => $link['url'] ?? '',
+        ];
+        if (!empty($link['sub_links'])) {
+            $clean_sub = [];
+            foreach ($link['sub_links'] as $sub) {
+                if (empty($sub['text'])) continue;
+                $clean_sub[] = [
+                    'text' => $sub['text'],
+                    'url' => $sub['url'] ?? '',
+                ];
+            }
+            $clean_link['sub_links'] = $clean_sub;
+        }
+        $clean_links[] = $clean_link;
+    }
+    $settings['header_links'] = $clean_links;
     $settings['footer'] = $_POST['footer'] ?? [];
+
+    // XAI (Grok Imagine) API Key for Smile Simulator
+    $settings['xai_api_key'] = trim($_POST['xai_api_key'] ?? '');
+
+    // Gemini API Key (user's existing key)
+    $settings['gemini_api_key'] = trim($_POST['gemini_api_key'] ?? '');
+
+    // Which AI to use for the Smile Simulator feature
+    $settings['smile_ai_provider'] = $_POST['smile_ai_provider'] ?? 'auto';
+
+    // Preferred Gemini model when Gemini provider is selected
+    $settings['gemini_model'] = trim($_POST['gemini_model'] ?? 'gemini-2.0-flash');
+
+    // Vertex Imagen model IDs (user copies from Model Garden in the matching project)
+    $settings['vertex_imagen_edit_model'] = trim($_POST['vertex_imagen_edit_model'] ?? 'imagen-3.0-capability-001');
+    $settings['vertex_imagen_gen_model']  = trim($_POST['vertex_imagen_gen_model']  ?? 'imagen-3.0-capability-001');
 
     // Thank You Page & Social
     $settings['thank_you_title'] = $_POST['thank_you_title'] ?? 'Thank You!';
@@ -131,8 +172,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         <label class="block text-sm font-bold text-gray-700 mb-2">Favicon</label>
                         <?php if(!empty($settings['favicon'])): ?>
                             <div class="mb-2">
-                                <img src="../<?php echo $settings['favicon']; ?>" class="h-8 w-8 border p-1 rounded">
-                                <input type="hidden" name="existing_favicon" value="<?php echo $settings['favicon']; ?>">
+                                <img src="<?php echo htmlspecialchars(resolve_admin_img_path($settings['favicon'])); ?>" class="h-8 w-8 border p-1 rounded">
+                                <input type="hidden" name="existing_favicon" value="<?php echo htmlspecialchars($settings['favicon']); ?>">
                             </div>
                         <?php endif; ?>
                         <input type="file" name="favicon" class="w-full border p-2 rounded bg-gray-50">
@@ -157,8 +198,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         
                         <?php if(!empty($settings['logo_image'])): ?>
                             <div class="mb-2">
-                                <img src="../<?php echo $settings['logo_image']; ?>" class="h-12 object-contain border p-1 rounded">
-                                <input type="hidden" name="existing_logo_image" value="<?php echo $settings['logo_image']; ?>">
+                                <img src="<?php echo htmlspecialchars(resolve_admin_img_path($settings['logo_image'])); ?>" class="h-12 object-contain border p-1 rounded">
+                                <input type="hidden" name="existing_logo_image" value="<?php echo htmlspecialchars($settings['logo_image']); ?>">
                             </div>
                         <?php endif; ?>
                         
@@ -194,8 +235,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
                 <!-- Global Colors -->
                 <div class="border-t pt-6">
-                     <h2 class="text-lg font-bold text-gray-900 mb-4">Global Colors</h2>
-                     <div class="grid grid-cols-2 gap-4">
+                     <h2 class="text-lg font-bold text-gray-900 mb-4">Global Colors & Backgrounds</h2>
+                     <div class="grid grid-cols-2 gap-6">
                         <div>
                             <label class="block text-sm font-bold text-gray-700 mb-2">Primary Color</label>
                             <div class="flex items-center gap-2">
@@ -212,6 +253,162 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                             </div>
                              <p class="text-xs text-gray-500 mt-1">Darker shades, Footer background</p>
                         </div>
+                        <div>
+                            <label class="block text-sm font-bold text-gray-700 mb-2">Website Background Color</label>
+                            <div class="flex items-center gap-2">
+                                <input type="color" value="<?php echo htmlspecialchars($settings['bg_color'] ?? '#FFFFFF'); ?>" class="h-10 w-10 p-0 border rounded cursor-pointer" oninput="this.nextElementSibling.value = this.value">
+                                <input type="text" name="bg_color" value="<?php echo htmlspecialchars($settings['bg_color'] ?? '#FFFFFF'); ?>" class="w-full border p-2 rounded uppercase" oninput="this.previousElementSibling.value = this.value">
+                            </div>
+                            <p class="text-xs text-gray-500 mt-1">Default background (white sections)</p>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold text-gray-700 mb-2">Alternative Background Color</label>
+                             <div class="flex items-center gap-2">
+                                <input type="color" value="<?php echo htmlspecialchars($settings['bg_light_color'] ?? '#F9FAFB'); ?>" class="h-10 w-10 p-0 border rounded cursor-pointer" oninput="this.nextElementSibling.value = this.value">
+                                <input type="text" name="bg_light_color" value="<?php echo htmlspecialchars($settings['bg_light_color'] ?? '#F9FAFB'); ?>" class="w-full border p-2 rounded uppercase" oninput="this.previousElementSibling.value = this.value">
+                            </div>
+                             <p class="text-xs text-gray-500 mt-1">Secondary section background (gray-50 sections)</p>
+                        </div>
+                        <?php
+                        $bg_color_for_fallback = $settings['bg_color'] ?? '#121414';
+                        $color_defaults = get_color_scheme_defaults($bg_color_for_fallback, $settings);
+                        $display_text_color = !empty($settings['text_color']) ? $settings['text_color'] : $color_defaults['text_color'];
+                        $display_text_muted_color = !empty($settings['text_muted_color']) ? $settings['text_muted_color'] : $color_defaults['text_muted_color'];
+                        ?>
+                        <div>
+                            <label class="block text-sm font-bold text-gray-700 mb-2">Main Text Color (Yazı Rengi)</label>
+                            <div class="flex items-center gap-2">
+                                <input type="color" value="<?php echo htmlspecialchars($display_text_color); ?>" class="h-10 w-10 p-0 border rounded cursor-pointer" oninput="this.nextElementSibling.value = this.value">
+                                <input type="text" name="text_color" value="<?php echo htmlspecialchars($settings['text_color'] ?? ''); ?>" placeholder="Auto (<?php echo $color_defaults['text_color']; ?>)" class="w-full border p-2 rounded uppercase" oninput="this.previousElementSibling.value = this.value">
+                            </div>
+                            <p class="text-xs text-gray-500 mt-1">Leave blank to auto-detect based on background</p>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold text-gray-700 mb-2">Muted Text Color (İkincil Yazı Rengi)</label>
+                            <div class="flex items-center gap-2">
+                                <input type="color" value="<?php echo htmlspecialchars($display_text_muted_color); ?>" class="h-10 w-10 p-0 border rounded cursor-pointer" oninput="this.nextElementSibling.value = this.value">
+                                <input type="text" name="text_muted_color" value="<?php echo htmlspecialchars($settings['text_muted_color'] ?? ''); ?>" placeholder="Auto (<?php echo $color_defaults['text_muted_color']; ?>)" class="w-full border p-2 rounded uppercase" oninput="this.previousElementSibling.value = this.value">
+                            </div>
+                            <p class="text-xs text-gray-500 mt-1">Leave blank to auto-detect based on background</p>
+                        </div>
+                     </div>
+                </div>
+
+                <!-- AI & Integrations -->
+                <div class="border-t pt-6">
+                     <h2 class="text-lg font-bold text-gray-900 mb-4 flex items-center gap-2">
+                        <i class="fas fa-robot text-purple-600"></i> AI &amp; Integrations (Smile Simulator)
+                     </h2>
+
+                     <div class="bg-purple-50 border border-purple-100 rounded-xl p-5 space-y-5">
+
+                        <!-- Provider Choice -->
+                        <div>
+                            <label class="block text-sm font-bold text-gray-700 mb-1.5">Smile Simulator için hangi AI kullanılsın?</label>
+                            <select name="smile_ai_provider" class="w-full border p-2.5 rounded font-medium bg-white">
+                                <option value="auto" <?php echo ($settings['smile_ai_provider'] ?? 'auto') === 'auto' ? 'selected' : ''; ?>>
+                                    Otomatik (xAI varsa Grok Imagine ile dönüştür, yoksa Gemini analizi)
+                                </option>
+                                <option value="xai" <?php echo ($settings['smile_ai_provider'] ?? '') === 'xai' ? 'selected' : ''; ?>>
+                                    xAI Grok Imagine (En kaliteli gerçek diş dönüşümü - Önerilen)
+                                </option>
+                                <option value="gemini" <?php echo ($settings['smile_ai_provider'] ?? '') === 'gemini' ? 'selected' : ''; ?>>
+                                    Google Gemini (Senin Gemini anahtarınla - analiz + Vertex Imagen editing/generation)
+                                </option>
+                                <option value="local" <?php echo ($settings['smile_ai_provider'] ?? '') === 'local' ? 'selected' : ''; ?>>
+                                    Sadece Yerel Simülasyon (Hiçbir anahtar gerekmez, basit beyazlatma)
+                                </option>
+                            </select>
+                            <p class="text-[11px] text-gray-500 mt-1">Bu seçim, fotoğraf yüklendiğinde hangi servisin kullanılacağını belirler.</p>
+                        </div>
+
+                        <!-- xAI Key -->
+                        <div>
+                            <label class="block text-sm font-bold text-gray-700 mb-1">xAI Grok Imagine API Key</label>
+                            <input type="password" name="xai_api_key" 
+                                   value="<?php echo htmlspecialchars($settings['xai_api_key'] ?? ''); ?>" 
+                                   class="w-full border p-2 rounded font-mono text-sm" 
+                                   placeholder="xai-XXXXXXXXXXXXXXXXXXXXXXXX" autocomplete="new-password">
+                            <p class="text-xs text-gray-500 mt-1">
+                                Gerçekçi "Hollywood Smile" görüntüsü için. <a href="https://console.x.ai/" target="_blank" class="underline">console.x.ai</a>'den al.
+                            </p>
+                        </div>
+
+                        <!-- Gemini Key -->
+                        <div>
+                            <label class="block text-sm font-bold text-gray-700 mb-1">Google Gemini API Key</label>
+                            <input type="password" name="gemini_api_key" 
+                                   value="<?php echo htmlspecialchars($settings['gemini_api_key'] ?? ''); ?>" 
+                                   class="w-full border p-2 rounded font-mono text-sm" 
+                                   placeholder="AIzaSy..." autocomplete="new-password">
+                            <p class="text-xs text-gray-500 mt-1">
+                                Mevcut Gemini anahtarını buraya yapıştır (AI Studio). Analiz raporu ve Gemini tabanlı simülasyon için kullanılır.
+                            </p>
+                        </div>
+
+                        <!-- Gemini Model Selection -->
+                        <div>
+                            <label class="block text-sm font-bold text-gray-700 mb-1">Gemini Model (Gemini seçilirse)</label>
+                            <select name="gemini_model" class="w-full border p-2 rounded bg-white text-sm">
+                                <?php 
+                                $currentGeminiModel = $settings['gemini_model'] ?? 'gemini-2.0-flash';
+                                $geminiModels = [
+                                    'gemini-2.0-flash' => 'Gemini 2.0 Flash (Hızlı, ucuz)',
+                                    'gemini-2.0-flash-exp' => 'Gemini 2.0 Flash Experimental',
+                                    'gemini-1.5-pro' => 'Gemini 1.5 Pro (Daha güçlü analiz)',
+                                    'gemini-1.5-flash' => 'Gemini 1.5 Flash',
+                                    'gemini-2.0-pro' => 'Gemini 2.0 Pro (En güçlü)',
+                                ];
+                                foreach ($geminiModels as $val => $label): ?>
+                                    <option value="<?php echo $val; ?>" <?php echo $currentGeminiModel === $val ? 'selected' : ''; ?>>
+                                        <?php echo htmlspecialchars($label); ?>
+                                    </option>
+                                <?php endforeach; ?>
+                            </select>
+                            <p class="text-xs text-gray-500 mt-1">Kullanıcı "Gemini" seçtiğinde bu model kullanılır (çoğu durumda 2.0 Flash yeterlidir).</p>
+                        </div>
+
+                        <!-- Vertex Imagen Model IDs (for image editing when gemini provider) -->
+                        <div class="pt-2 border-t border-amber-200/60">
+                            <div class="text-sm font-bold text-gray-700 mb-1.5">Vertex AI Imagen Model ID'leri (Görsel dönüşümü için)</div>
+                            
+                            <div class="grid grid-cols-1 gap-3">
+                                <div>
+                                    <label class="block text-xs font-semibold text-gray-600 mb-0.5">Edit / Customization Model ID (öncelikli - maskeleme / targeted diş değişimi)</label>
+                                    <input type="text" name="vertex_imagen_edit_model" 
+                                           value="<?php echo htmlspecialchars($settings['vertex_imagen_edit_model'] ?? 'imagen-3.0-capability-001'); ?>" 
+                                           class="w-full border p-2 rounded font-mono text-sm" 
+                                           placeholder="imagen-3.0-capability-001 veya imagen-4.0-edit-001">
+                                    <p class="text-[10px] text-gray-500 mt-0.5">Model Garden'da "Imagen for Editing and Customization" veya "Imagen 3.0 capability" kartından kopyala.</p>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-gray-600 mb-0.5">Generation Model ID (yedek - güçlü referans ile aynı kişi + sadece dişler)</label>
+                                    <input type="text" name="vertex_imagen_gen_model" 
+                                           value="<?php echo htmlspecialchars($settings['vertex_imagen_gen_model'] ?? 'imagen-3.0-capability-001'); ?>" 
+                                           class="w-full border p-2 rounded font-mono text-sm" 
+                                           placeholder="imagen-3.0-capability-001 veya imagen-4.0-generate-001">
+                                    <p class="text-[10px] text-gray-500 mt-0.5">Model Garden'da "Imagen 4 for Image Generation" (veya 3.0) kartından kopyala. İkisini aynı yapabilirsin.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="text-[11px] text-amber-700 bg-amber-100/70 p-2.5 rounded space-y-1">
+                            <div><strong>Gemini seçersen (senin tercihin):</strong></div>
+                            <div>• Analiz raporu → senin Gemini anahtarın + modelin ile.</div>
+                            <div>• Görsel (önce/sonra) → Önce verdiğin Edit model (örneğin <span class="font-mono">imagen-3.0-capability-001</span>) ile reference + context_image + prompt (sadece dişler). Başarısız olursa Generation model + güçlü referenceImages ile dener.</div>
+                            <div class="pt-1">Vertex (ücretsiz) üzerinden, xAI ve yerel kapalı. Her ikisi başarısız olursa after = before (sadece AI, sahte yerel simülasyon yok).</div>
+                            <div class="pt-1 font-semibold">Hangi ID'ler lazım? (ÖNEMLİ UYARI)</div>
+                            <div class="text-[10px] leading-snug">
+                                1. Google Cloud Console'a git → **Vertex AI → Model Garden**.<br>
+                                2. <strong>Mutlaka</strong> google-key.json dosyasındaki project ile aynı projede ol (axial-keep-439517-f5). Yanlış projede model görünmez veya 404 verir.<br>
+                                3. "Imagen for Editing and Customization" veya Imagen 4 edit/customization kartlarına bak. <span class="font-bold text-red-600">imagen-3.0-capability-001 30 Haziran 2026'da emekli oluyor!</span> Mümkünse daha yeni bir edit model ID'si al.<br>
+                                4. Kısa ID'yi (örn. imagen-4.0-edit-001 veya güncel edit kartı) kopyala. publishers... kısmı otomatik temizlenir.<br>
+                                5. Generation için de bir karttan (veya aynı edit ID'sini) kullan.<br>
+                                6. Kutulara yaz → Kaydet → Hard refresh (Cmd+Shift+R) → dene.
+                            </div>
+                            <div class="pt-0.5 text-red-700 text-[10px]">Not: Model o projede Enable edilmeli + Imagen editing için yeterli quota olmalı. Service account izinleri de önemli.</div>
+                        </div>
+
                      </div>
                 </div>
 
@@ -240,19 +437,45 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                              }
                          }
 
-                         foreach($header_links as $i => $link): 
-                         ?>
-                          <div class="flex gap-2 items-center">
-                              <input type="text" name="header_links[<?php echo $i; ?>][text]" value="<?php echo htmlspecialchars($link['text']); ?>" class="w-1/3 border p-1 rounded" placeholder="Link Text">
-                              <div class="flex-1 flex gap-1">
-                                  <input type="text" name="header_links[<?php echo $i; ?>][url]" value="<?php echo htmlspecialchars($link['url']); ?>" class="w-full border p-1 rounded" placeholder="URL (#section or http://)">
-                                  <select onchange="this.previousElementSibling.value = this.value; this.value='';" class="w-24 text-xs border rounded bg-gray-50 text-gray-600">
-                                      <?php echo $page_options_html; ?>
-                                  </select>
-                              </div>
-                              <button type="button" onclick="this.parentElement.remove()" class="text-red-500 font-bold px-2">X</button>
-                          </div>
-                         <?php endforeach; ?>
+                                                   foreach($header_links as $i => $link): 
+                          ?>
+                           <div class="border p-3 rounded bg-gray-50 space-y-2 menu-item-group" data-index="<?php echo $i; ?>">
+                               <div class="flex gap-2 items-center">
+                                   <span class="text-gray-400 font-bold cursor-move">☰</span>
+                                   <input type="text" name="header_links[<?php echo $i; ?>][text]" value="<?php echo htmlspecialchars($link['text']); ?>" class="w-1/3 border p-1 rounded bg-white" placeholder="Link Text">
+                                   <div class="flex-1 flex gap-1">
+                                       <input type="text" name="header_links[<?php echo $i; ?>][url]" value="<?php echo htmlspecialchars($link['url']); ?>" class="w-full border p-1 rounded bg-white" placeholder="URL (#section or http://)">
+                                       <select onchange="this.previousElementSibling.value = this.value; this.value='';" class="w-24 text-xs border rounded bg-white text-gray-600">
+                                           <?php echo $page_options_html; ?>
+                                       </select>
+                                   </div>
+                                   <button type="button" onclick="this.closest('.menu-item-group').remove()" class="text-red-500 font-bold px-2">X</button>
+                               </div>
+                               
+                               <!-- Submenu links section -->
+                               <div class="pl-8 border-l-2 border-blue-200 space-y-2">
+                                   <div class="text-xs font-bold text-gray-500">Submenu Links (Dropdown) - Optional</div>
+                                   <div class="submenu-container space-y-2">
+                                       <?php 
+                                       $sub_links = $link['sub_links'] ?? [];
+                                       foreach($sub_links as $sub_i => $sub_link):
+                                       ?>
+                                       <div class="flex gap-2 items-center text-sm">
+                                           <input type="text" name="header_links[<?php echo $i; ?>][sub_links][<?php echo $sub_i; ?>][text]" value="<?php echo htmlspecialchars($sub_link['text']); ?>" class="w-1/3 border p-1 rounded bg-white" placeholder="Sub-link Text">
+                                           <div class="flex-1 flex gap-1">
+                                               <input type="text" name="header_links[<?php echo $i; ?>][sub_links][<?php echo $sub_i; ?>][url]" value="<?php echo htmlspecialchars($sub_link['url']); ?>" class="w-full border p-1 rounded bg-white" placeholder="Sub-link URL">
+                                               <select onchange="this.previousElementSibling.value = this.value; this.value='';" class="w-24 text-xs border rounded bg-white text-gray-600">
+                                                   <?php echo $page_options_html; ?>
+                                               </select>
+                                           </div>
+                                           <button type="button" onclick="this.parentElement.remove()" class="text-red-500 text-xs font-bold px-2">X</button>
+                                       </div>
+                                       <?php endforeach; ?>
+                                   </div>
+                                   <button type="button" onclick="addSubLink(this)" class="text-xs text-blue-500 font-bold hover:underline">+ Add Sub-Link</button>
+                               </div>
+                           </div>
+                          <?php endforeach; ?>
                      </div>
                      <button type="button" onclick="addHeaderLink()" class="mt-2 text-sm text-blue-600 font-bold">+ Add Menu Link</button>
                 </div>
@@ -375,21 +598,50 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         // Parse the JSON string to get the HTML content safe and sound
         const pageOptions = <?php echo $json_page_options; ?>;
 
+        function addSubLink(btn) {
+            const group = btn.closest('.menu-item-group');
+            const parentIndex = group.getAttribute('data-index');
+            const container = group.querySelector('.submenu-container');
+            const subIndex = 'sub_' + Date.now() + '_' + Math.random().toString(36).substr(2, 5);
+            
+            const tpl = `
+            <div class="flex gap-2 items-center text-sm">
+                <input type="text" name="header_links[${parentIndex}][sub_links][${subIndex}][text]" value="" class="w-1/3 border p-1 rounded bg-white" placeholder="Sub-link Text">
+                <div class="flex-1 flex gap-1">
+                    <input type="text" name="header_links[${parentIndex}][sub_links][${subIndex}][url]" value="" class="w-full border p-1 rounded bg-white" placeholder="Sub-link URL">
+                    <select onchange="this.previousElementSibling.value = this.value; this.value='';" class="w-24 text-xs border rounded bg-white text-gray-600">
+                        ${pageOptions}
+                    </select>
+                </div>
+                <button type="button" onclick="this.parentElement.remove()" class="text-red-500 text-xs font-bold px-2">X</button>
+            </div>`;
+            container.insertAdjacentHTML('beforeend', tpl);
+        }
+
         function addHeaderLink() {
             const container = document.getElementById('header-links-container');
-            const index = container.querySelectorAll('div.flex').length + Date.now();
+            const index = 'link_' + Date.now();
             const tpl = `
-            <div class="flex gap-2 items-center">
-                    <input type="text" name="header_links[${index}][text]" value="" class="w-1/3 border p-1 rounded" placeholder="Link Text">
+            <div class="border p-3 rounded bg-gray-50 space-y-2 menu-item-group" data-index="${index}">
+                <div class="flex gap-2 items-center">
+                    <span class="text-gray-400 font-bold cursor-move">☰</span>
+                    <input type="text" name="header_links[${index}][text]" value="" class="w-1/3 border p-1 rounded bg-white" placeholder="Link Text">
                     <div class="flex-1 flex gap-1">
-                        <input type="text" name="header_links[${index}][url]" value="" class="w-full border p-1 rounded" placeholder="URL">
-                        <select onchange="this.previousElementSibling.value = this.value; this.value='';" class="w-24 text-xs border rounded bg-gray-50 text-gray-600">
+                        <input type="text" name="header_links[${index}][url]" value="" class="w-full border p-1 rounded bg-white" placeholder="URL">
+                        <select onchange="this.previousElementSibling.value = this.value; this.value='';" class="w-24 text-xs border rounded bg-white text-gray-600">
                             ${pageOptions}
                         </select>
                     </div>
-                    <button type="button" onclick="this.parentElement.remove()" class="text-red-500 font-bold px-2">X</button>
-                </div>`;
-                container.insertAdjacentHTML('beforeend', tpl);
+                    <button type="button" onclick="this.closest('.menu-item-group').remove()" class="text-red-500 font-bold px-2">X</button>
+                </div>
+                
+                <div class="pl-8 border-l-2 border-blue-200 space-y-2">
+                    <div class="text-xs font-bold text-gray-500">Submenu Links (Dropdown) - Optional</div>
+                    <div class="submenu-container space-y-2"></div>
+                    <button type="button" onclick="addSubLink(this)" class="text-xs text-blue-500 font-bold hover:underline">+ Add Sub-Link</button>
+                </div>
+            </div>`;
+            container.insertAdjacentHTML('beforeend', tpl);
         }
 
         function addFooterCol() {
